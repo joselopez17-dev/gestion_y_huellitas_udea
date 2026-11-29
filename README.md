@@ -34,6 +34,7 @@ El programa utiliza cuatro archivos planos independientes, genera comprobantes T
 - Cambio de estado con el flujo Registrada → En proceso → Solucionada.
 - Generación de radicados TXT con marco de 120 caracteres por línea.
 - Promedio de días de respuesta y cinco estadísticas complementarias.
+- Cuatro gráficas PNG: PQRS por tipo, estado, mes y campus.
 
 La ejecución automatizada de estas funcionalidades está aprobada en GitHub Actions. La revisión manual final debe quedar documentada en `docs/pruebas_aceptacion.md`.
 
@@ -58,6 +59,7 @@ gestion_y_huellitas_udea/
 ├── docs/      # Documentación, actas y manual
 ├── images/    # Logo y recursos gráficos
 ├── data/      # Archivos planos generados localmente
+├── reportes/  # Gráficas PNG generadas al solicitarlas
 ├── README.md
 └── LICENSE
 ```
@@ -67,6 +69,7 @@ gestion_y_huellitas_udea/
 Desde la carpeta raíz del repositorio:
 
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m src.main
 ```

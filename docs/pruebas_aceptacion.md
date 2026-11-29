@@ -15,13 +15,13 @@ Completar esta información durante la ejecución real. Utilizar únicamente dat
 
 **Resultado: aprobada en GitHub Actions.**
 
-- **Fecha:** 7 de noviembre de 2026.
-- **Rama:** `desarrollo`.
-- **Commit con la suite de aceptación:** `e759cdeb67a6181d927da703a377863c86be9f79`.
+- **Fecha de ejecución de la integración final:** 28 de noviembre de 2026 (hora de Colombia).
+- **Rama:** `main`.
+- **Commit integrado:** `661178d0d8a7a0c1529ff4223c2328fe3838f621`.
 - **Entornos:** Ubuntu y Windows (`ubuntu-latest` y `windows-latest`).
 - **Python:** 3.12.
 - **Resultado total:** 24/24 pruebas aprobadas (16 pruebas generales y 8 pruebas automatizadas de aceptación).
-- **Ejecución:** [GitHub Actions — 24 pruebas aprobadas](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/42411265362).
+- **Ejecución:** [GitHub Actions — 24 pruebas aprobadas en Ubuntu y Windows](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/46224267761).
 
 Las pruebas automatizadas utilizan entradas simuladas y una carpeta temporal; no crean ni modifican registros dentro de `data/` del proyecto. Cubren el registro de los cuatro tipos, reintento tras datos inválidos, persistencia al reabrir el gestor, consulta general, comprobantes, transiciones de estado, estadísticas y presentación de las cinco opciones del menú.
 
@@ -29,7 +29,7 @@ Las pruebas automatizadas utilizan entradas simuladas y una carpeta temporal; no
 
 ## 3. Preparación
 
-- [ ] Descargar o actualizar la rama desarrollo.
+- [ ] Descargar o actualizar la rama `main`.
 - [ ] Abrir una terminal en la carpeta raíz del repositorio.
 - [ ] Ejecutar `python -m unittest discover -s tests -v`.
 - [ ] Confirmar que las pruebas automatizadas terminan sin errores.
@@ -92,7 +92,7 @@ Abrir el comprobante generado para cada tipo de solicitud.
 
 | Prueba | Resultado (Aprobada / Fallida / No ejecutada) | Observaciones o evidencia |
 |---|---|---|
-| Pruebas automatizadas (CI) | Aprobada | 24/24; Ubuntu y Windows; Python 3.12; commit `e759cde` |
+| Pruebas automatizadas (CI) | Aprobada | 24/24; Ubuntu y Windows; Python 3.12; commit `661178d` |
 | Preparación manual | [Registrar] | [Registrar] |
 | Registro | [Registrar] | [Registrar] |
 | Almacenamiento y persistencia | [Registrar] | [Registrar] |

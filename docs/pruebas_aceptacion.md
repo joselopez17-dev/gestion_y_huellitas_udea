@@ -59,7 +59,7 @@ En la sesión manual se registraron peticiones de prueba y se comprobó que el s
 - [x] Se asignaron consecutivos a las peticiones de prueba (#000001, #000002 y #000003).
 - [x] La fecha máxima de respuesta corresponde a 30 días calendario después de la fecha de radicación.
 - [x] Una solicitud nueva queda registrada con estado inicial Registrada.
-- [ ] Registrar manualmente una solicitud de cada uno de los cuatro tipos (pendiente; la sesión manual documentada incluyó peticiones).
+- [x] Se registró manualmente al menos una solicitud de cada tipo: Petición, Queja, Reclamo y Sugerencia. Se observaron sus comprobantes #000001 para Queja, Reclamo y Sugerencia, y comprobantes de Petición.
 
 ## 5. Prueba de almacenamiento y persistencia
 
@@ -68,7 +68,7 @@ En la sesión manual se registraron peticiones de prueba y se comprobó que el s
 - [x] Los cuatro archivos se crean; los archivos de tipos sin solicitudes permanecieron vacíos, como corresponde.
 - [x] La consulta general permitió revisar los registros almacenados.
 - [x] La persistencia y consulta se encuentran cubiertas también por pruebas automatizadas.
-- [ ] Completar una verificación manual de consulta por tipo para cada uno de los cuatro tipos (pendiente).
+- [x] Se consultó el listado de registros por tipo y se revisaron comprobantes correspondientes a Petición, Queja, Reclamo y Sugerencia.
 
 ## 6. Prueba de radicado
 
@@ -80,7 +80,7 @@ Se revisaron los comprobantes de las peticiones #000001 y #000002, y se generó 
 - [x] La dirección vacía aparece como N/A.
 - [x] La descripción detallada no aparece en el comprobante.
 - [x] El nuevo comprobante #000003 mostró `Estado: Registrada`, aunque la petición anterior #000001 ya había sido solucionada.
-- [ ] Volver a generar o verificar comprobantes para Queja, Reclamo y Sugerencia cuando existan registros de esos tipos.
+- [x] Se revisaron comprobantes de Queja #000001, Reclamo #000001 y Sugerencia #000001; los tres mostraron el estado inicial Registrada.
 
 **Observación:** el comprobante #000001 generado antes del ajuste mostraba el estado actual `Solucionada`. Se ajustó localmente la generación para conservar y mostrar el estado inicial. El comprobante nuevo #000003 mostró `Registrada`. Los comprobantes antiguos no se actualizan automáticamente.
 
@@ -111,9 +111,9 @@ Se revisaron los comprobantes de las peticiones #000001 y #000002, y se generó 
 | Pruebas automatizadas locales | Aprobada | 26/26; Windows; salida de terminal compartida el 29/11/2026 |
 | Integración continua histórica | Aprobada | 24/24; Ubuntu y Windows; Python 3.12; commit `661178d` |
 | Preparación manual | Parcial | Se abrió el programa desde la raíz con `python -m src.main` |
-| Registro | Parcial | Tres peticiones registradas; validaciones adicionales cubiertas por pruebas automáticas |
-| Almacenamiento y persistencia | Parcial | Cuatro archivos visibles; registros en Peticion.txt; consulta general comprobada |
-| Radicado | Parcial | Comprobantes de Petición revisados; nuevo comprobante #000003 mostró estado inicial Registrada |
+| Registro | Aprobada para los cuatro tipos | Se registraron manualmente Petición, Queja, Reclamo y Sugerencia; se observaron sus consecutivos independientes #000001 para los tres últimos tipos |
+| Almacenamiento y persistencia | Aprobada en los tipos verificados | Cuatro archivos independientes visibles; consulta general y revisión por tipo de las cuatro categorías |
+| Radicado | Aprobada para los cuatro tipos revisados | Se revisaron comprobantes de Petición, Queja #000001, Reclamo #000001 y Sugerencia #000001; todos mostraron Registrada en los comprobantes nuevos |
 | Cambio de estado | Aprobada en las transiciones probadas | Se comprobó Registrada → En proceso → Solucionada y el rechazo del salto directo |
 | Estadísticas | Aprobada en la sesión | Seis indicadores consultados y contrastados con los registros de prueba |
 | Gráficas | Aprobada en la sesión | Se generaron y observaron cuatro archivos PNG |
@@ -122,14 +122,14 @@ Se revisaron los comprobantes de las peticiones #000001 y #000002, y se generó 
 
 | N.º | Descripción | Estado |
 |---:|---|---|
-| 1 | El comprobante generado para una PQRS ya solucionada mostraba el estado actual en vez del estado inicial solicitado por la rúbrica. | Corregido en la copia de trabajo local; el nuevo comprobante #000003 mostró `Registrada`. Pendiente integrar el cambio en el repositorio y repetir CI. |
+| 1 | El comprobante generado para una PQRS ya solucionada mostraba el estado actual en vez del estado inicial solicitado por la rúbrica. | Corregido e integrado en `main` mediante PR #6. GitHub Actions asociado al commit del PR terminó con éxito; comprobante nuevo #000003 y comprobantes nuevos de los otros tipos mostraron `Registrada`. |
 | 2 | La ejecución directa `python src/main.py` produjo un error de importación relativa. | Se confirmó que el comando correcto desde la raíz es `python -m src.main`. |
 
 ### Aprobación del equipo
 
-- **Conclusión:** aceptación manual parcial; no declarar la aceptación final del equipo todavía.
+- **Conclusión:** aceptación manual de registro y comprobantes para los cuatro tipos completada en la sesión; la aceptación global del equipo sigue parcial porque faltan algunas validaciones manuales de límites de campos, la revisión integral de datos de prueba y el ensayo de sustentación.
 - **Integrantes que participaron:** no registrados en la evidencia.
 - **Fecha de sesión:** 29 de noviembre de 2026.
-- **Aprobación final:** pendiente de completar las pruebas restantes y realizar la revisión del equipo.
+- **Aprobación final:** pendiente de completar las validaciones manuales restantes y realizar la revisión final del equipo.
 
 **Protección de datos:** utilizar datos ficticios para pruebas y capturas. No publicar archivos de datos, comprobantes ni registros que contengan nombres, documentos, teléfonos, correos u otra información personal.

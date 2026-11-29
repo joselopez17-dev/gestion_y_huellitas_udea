@@ -8,7 +8,7 @@
 
 Proyecto integrador del curso Algoritmia y Programación, período 2026-2, desarrollado en Python para apoyar el registro, consulta y seguimiento de Peticiones, Quejas, Reclamos y Sugerencias (PQRS).
 
-> **Estado: versión integrada en `main`.** El proyecto está organizado en módulos de sistema, validaciones, archivos y reportes. La integración continua ejecutó correctamente las 24 pruebas automatizadas (16 generales y 8 de aceptación) en Ubuntu y Windows con Python 3.12. La revisión manual final y el registro de sus evidencias se mantienen en el checklist de aceptación.
+> **Estado: versión integrada en `main`; actualización documental y corrección local en revisión.** En la copia de trabajo de Windows se ejecutaron correctamente 26 pruebas automatizadas (26/26). La integración continua registrada anteriormente en GitHub Actions aprobó 24 pruebas en Ubuntu y Windows con Python 3.12. La corrección reciente del estado inicial del comprobante y la actualización documental aún deben integrarse mediante revisión en un Pull Request.
 
 ## Equipo de trabajo
 
@@ -36,7 +36,19 @@ El programa utiliza cuatro archivos planos independientes, genera comprobantes T
 - Promedio de días de respuesta y cinco estadísticas complementarias.
 - Cuatro gráficas PNG: PQRS por tipo, estado, mes y campus.
 
-La ejecución automatizada de estas funcionalidades está aprobada en GitHub Actions. La revisión manual final debe quedar documentada en `docs/pruebas_aceptacion.md`.
+## Pruebas y verificación
+
+### Pruebas automatizadas
+
+- **Copia de trabajo local (Windows):** 26/26 pruebas aprobadas mediante `python -m unittest discover -s tests -v`.
+- **Integración continua histórica en GitHub Actions:** 24/24 pruebas aprobadas en Ubuntu y Windows, Python 3.12, sobre el commit `661178d0d8a7a0c1529ff4223c2328fe3838f621`.
+- La ejecución local de 26 pruebas corresponde a la versión de trabajo después de los últimos ajustes. No debe confundirse con el resultado histórico de CI, que todavía debe repetirse después de integrar los cambios.
+
+### Pruebas manuales realizadas
+
+En una sesión local de Windows se verificaron el registro de peticiones, la asignación consecutiva de identificadores, la consulta general, las transiciones de estado, las seis estadísticas, la generación de las cuatro gráficas, la creación de los cuatro archivos de datos y la generación de comprobantes. También se generó un nuevo comprobante que mostró el estado inicial `Registrada`.
+
+El detalle, alcance y las verificaciones que siguen pendientes están en [Pruebas de aceptación](docs/pruebas_aceptacion.md). La aceptación manual completa del equipo aún no se declara finalizada.
 
 ## Documentación
 
@@ -74,7 +86,7 @@ python -m unittest discover -s tests -v
 python -m src.main
 ```
 
-La primera ejecución crea los cuatro archivos de datos si no existen. Los archivos de datos y radicados generados se excluyen del control de versiones para evitar publicar datos personales.
+La primera ejecución crea los cuatro archivos de datos si no existen. Los archivos de datos y radicados generados se excluyen del control de versiones para evitar publicar datos personales. Para las pruebas y capturas públicas deben utilizarse datos ficticios.
 
 ## Licencia
 

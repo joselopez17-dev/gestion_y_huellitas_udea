@@ -2,7 +2,7 @@
 
 ![Logo de Gestión y Huellitas UdeA](../images/logo_huellitas.svg)
 
-> **Versión:** borrador actualizado de la rama desarrollo. Debe validarse paso a paso en el computador del equipo antes de considerarse manual definitivo.
+> **Versión:** documentación correspondiente a la versión integrada en `main`. Los comandos y funciones descritos corresponden al programa actual. La lista de verificación de aceptación manual se registra por separado en `docs/pruebas_aceptacion.md`.
 
 ## 1. Propósito
 

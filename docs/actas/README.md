@@ -8,8 +8,8 @@ El profesor indicó que se debe entregar **una sola acta que integre las tres di
 
 ## Privacidad
 
-La copia pública omite los números de identificación y las firmas manuscritas presentes en el original. El documento original firmado debe conservarse en un medio privado y remitirse al docente por un canal privado si lo solicita.
+La copia pública omite los números de identificación y las firmas manuscritas presentes en el original. Los originales firmados ya fueron enviados al profesor. En el repositorio público se conserva únicamente esta copia sin firmas ni números de identificación.
 
 ## Confirmación del formato de entrega
 
-El profesor confirmó que la entrega debe contener **un único documento que reúna las tres actas**. Este PDF público corresponde a ese formato combinado. El original con firmas se conserva en privado y puede compartirse directamente con el docente si lo solicita.
+El profesor confirmó que la entrega debe contener **un único documento que reúna las tres actas**. Este PDF público corresponde a ese formato combinado. Los originales firmados ya fueron enviados al profesor; no se publican en este repositorio.

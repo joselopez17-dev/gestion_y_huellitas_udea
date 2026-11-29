@@ -8,7 +8,7 @@
 
 Proyecto integrador del curso Algoritmia y Programación, período 2026-2, desarrollado en Python para apoyar el registro, consulta y seguimiento de Peticiones, Quejas, Reclamos y Sugerencias (PQRS).
 
-> **Estado: desarrollo en curso en la rama `desarrollo`.** El código está organizado en módulos de validaciones, menú principal, archivos y reportes. Las 24 pruebas automatizadas (incluidas 8 pruebas de aceptación) pasan en Ubuntu y Windows con Python 3.12. También se corrigieron los mensajes cuando un registro o cambio de estado se guarda y falla la generación del TXT. Está pendiente la revisión manual del equipo en su computador antes de integrar los cambios a `main`.
+> **Estado: versión integrada en `main`.** El proyecto está organizado en módulos de sistema, validaciones, archivos y reportes. La integración continua ejecutó correctamente las 24 pruebas automatizadas (16 generales y 8 de aceptación) en Ubuntu y Windows con Python 3.12. La revisión manual final y el registro de sus evidencias se mantienen en el checklist de aceptación.
 
 ## Equipo de trabajo
 
@@ -26,7 +26,7 @@ El sistema gestiona PQRS recibidas por distintos canales. Cada tipo de solicitud
 
 El programa utiliza cuatro archivos planos independientes, genera comprobantes TXT y calcula indicadores de seguimiento.
 
-## Funcionalidades desarrolladas en la rama `desarrollo`
+## Funcionalidades disponibles
 
 - Registro de PQRS con validaciones de datos.
 - Consecutivo independiente para Peticiones, Quejas, Reclamos y Sugerencias.
@@ -35,7 +35,7 @@ El programa utiliza cuatro archivos planos independientes, genera comprobantes T
 - Generación de radicados TXT con marco de 120 caracteres por línea.
 - Promedio de días de respuesta y cinco estadísticas complementarias.
 
-Estas funcionalidades se encuentran en proceso de prueba y revisión.
+La ejecución automatizada de estas funcionalidades está aprobada en GitHub Actions. La revisión manual final debe quedar documentada en `docs/pruebas_aceptacion.md`.
 
 ## Documentación
 

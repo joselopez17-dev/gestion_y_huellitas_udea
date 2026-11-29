@@ -102,6 +102,9 @@ class c_archivos:
         registro["fecha_radicacion"] = fecha_rad.isoformat()
         registro["fecha_maxima_respuesta"] = (fecha_rad + timedelta(days=30)).isoformat()
         registro["estado_peticion"] = "Registrada"
+        # Se conserva el estado inicial para que el comprobante no cambie
+        # cuando la PQRS avance por las etapas de gestión.
+        registro["estado_inicial"] = "Registrada"
         registro["fecha_respuesta"] = None
         registro.setdefault("fecha_registro_sistema", datetime.now().isoformat(timespec="seconds"))
         existentes.append(registro)
@@ -190,7 +193,9 @@ class c_archivos:
             ("Fecha de radicación", registro.get("fecha_radicacion")),
             ("Fecha/hora de registro en sistema", registro.get("fecha_registro_sistema")),
             ("Fecha máxima de respuesta", registro.get("fecha_maxima_respuesta")),
-            ("Estado", registro.get("estado_peticion", "Registrada")),
+            # Compatibilidad: los registros anteriores sin estado_inicial
+            # también conservan el estado inicial solicitado por la rúbrica.
+            ("Estado", registro.get("estado_inicial", "Registrada")),
         ]
         for etiqueta, valor in campos_radicado:
             lineas.extend(cls._lineas_campo(etiqueta, valor))

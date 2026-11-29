@@ -2,7 +2,7 @@
 
 ![Logo de Gestión y Huellitas UdeA](../images/logo_huellitas.svg)
 
-> **Versión:** documentación correspondiente a la versión integrada en `main`. Los comandos y funciones descritos corresponden al programa actual. La lista de verificación de aceptación manual se registra por separado en `docs/pruebas_aceptacion.md`.
+> **Versión:** documentación de la rama `desarrollo`, con generación de gráficas estadísticas.
 
 ## 1. Propósito
 
@@ -12,7 +12,7 @@ Gestión y Huellitas UdeA es un programa de consola para registrar y hacer segui
 
 - Python 3 instalado.
 - Una copia local del repositorio.
-- No se requieren paquetes externos: el programa utiliza módulos de la biblioteca estándar de Python.
+- Instalar las dependencias con `python -m pip install -r requirements.txt` (incluye Matplotlib para las gráficas).
 - Ejecutar los comandos desde la carpeta raíz del repositorio.
 
 ## 3. Ejecutar pruebas y abrir el programa
@@ -43,7 +43,7 @@ El menú contiene cinco opciones:
 1. Registrar PQRS.
 2. Consultar PQRS.
 3. Registrar cambio en PQRS.
-4. Estadísticas.
+4. Estadísticas y gráficas.
 5. Salir.
 
 Escriba el número de la opción y presione Enter. Una opción incorrecta muestra un mensaje y vuelve a presentar el menú.
@@ -93,7 +93,7 @@ Al registrar o consultar una solicitud, el programa intenta generar un comproban
 
 ## 9. Estadísticas
 
-Seleccione la opción 4. Se muestran seis indicadores:
+Seleccione la opción 4. Aparece un submenú con las estadísticas numéricas o la generación de gráficas. Las gráficas se guardan en la carpeta `reportes/` en formato PNG. Se generan cuatro visualizaciones: PQRS por tipo (barras), distribución por estado (circular), PQRS recibidas por mes (barras) y PQRS por campus (barras). Si no existen registros, se generan imágenes informativas sin datos.
 
 1. Promedio entero de días de respuesta de las PQRS solucionadas. Si no hay solicitudes solucionadas con fecha de respuesta, se muestra “Sin datos”.
 2. Cantidad por tipo de solicitud.

@@ -44,9 +44,9 @@ El repositorio contiene una copia pública del acta combinada en `docs/actas/Act
 | Consecutivo independiente por tipo | Cálculo del siguiente ID dentro del archivo de cada tipo y pruebas automatizadas | Cumple |
 | Fecha máxima de respuesta de 30 días calendario | Cálculo desde la fecha de radicación; verificado manualmente | Cumple |
 | Estado inicial y transiciones | Registrada → En proceso → Solucionada; transiciones verificadas manualmente y por pruebas | Cumple |
-| Consulta por tipo y consecutivo | Pruebas automatizadas y consulta general manual | Cumple en automatizadas; consulta manual por cada tipo pendiente |
+| Consulta por tipo y consecutivo | Pruebas automatizadas; se consultaron registros de las cuatro categorías y se revisaron comprobantes por tipo | Cumple para los tipos comprobados manualmente |
 | Radicado TXT de 120 caracteres | Generador con aserción de ancho; pruebas automatizadas; comprobantes manuales revisados | Cumple para la generación probada |
-| Estado inicial en el comprobante | Se ajustó localmente para usar `estado_inicial`; comprobante nuevo #000003 mostró Registrada | Cumple en la copia de trabajo; falta integrar y repetir CI |
+| Estado inicial en el comprobante | PR #6 integrado en `main`; nuevos comprobantes de Petición, Queja, Reclamo y Sugerencia muestran `Registrada`; GitHub Actions del commit del PR aprobó | Cumple |
 | Estadística obligatoria y cinco adicionales | Seis indicadores en `src/reportes.py`; consulta manual y pruebas automatizadas | Cumple |
 | Visualizaciones | Cuatro gráficas PNG generadas y observadas | Cumple en la sesión manual |
 
@@ -78,18 +78,18 @@ La ejecución de GitHub Actions asociada a `main` terminó correctamente el 28 d
 
 El 29 de noviembre de 2026, en una copia de trabajo local con Windows, se ejecutó `python -m unittest discover -s tests -v` y se obtuvieron **26/26 pruebas aprobadas**, incluidas dos pruebas de gráficas. Esta salida no corresponde a GitHub Actions y no identifica el commit local.
 
-En la misma sesión se verificaron manualmente el registro de peticiones, consecutivos, consulta general, transiciones de estado, estadísticas, generación de las cuatro gráficas, existencia de los cuatro archivos de datos y comprobantes. Tras ajustar el estado inicial del comprobante, el nuevo radicado #000003 mostró `Registrada`.
+En la sesión manual se verificaron el registro y los comprobantes de los cuatro tipos (Petición, Queja, Reclamo y Sugerencia), consecutivos independientes, consulta general, transiciones de estado, estadísticas, generación de las cuatro gráficas y existencia de los cuatro archivos de datos. Los comprobantes nuevos revisados mostraron `Registrada` como estado inicial.
 
-El detalle y el alcance de cada prueba están en `docs/pruebas_aceptacion.md`. La aceptación manual total del equipo todavía no se declara finalizada.
+El detalle y el alcance de cada prueba están en `docs/pruebas_aceptacion.md`. La prueba manual de registro y comprobante para los cuatro tipos está completada; la aceptación global del equipo todavía requiere cerrar otras validaciones y la preparación de sustentación.
 
 ## 6. Pendientes para cerrar la evaluación
 
-1. Integrar en GitHub la corrección local de `src/archivos.py` y la actualización documental mediante Pull Request desde `desarrollo`; no modificar `main` directamente.
-2. Repetir las pruebas automatizadas y GitHub Actions sobre la versión integrada, verificando que el total siga en 26.
-3. Completar las pruebas manuales restantes: registrar Queja, Reclamo y Sugerencia; verificar las validaciones de cada campo y revisar comprobantes de los cuatro tipos.
+1. Repetir localmente la suite completa en la versión integrada en `main` y guardar la salida de las 26 pruebas.
+2. Completar las validaciones manuales de límites de nombre, documento, teléfono, correo, asunto y descripción.
+3. Verificar que la carpeta local `data/` y sus comprobantes no contengan datos reales antes de cualquier captura o entrega; `.gitignore` excluye `data/*.txt` y `data/radicados/` del control de versiones.
 4. Registrar las horas reales por integrante si la guía las exige; no inventar cifras.
 5. Realizar un ensayo de sustentación en el que todos los integrantes puedan explicar el flujo y los módulos.
 6. Consultar al profesor si el criterio de prefijo exige una clase `c_main` en `main.py` y qué espera exactamente con “múltiples adjetivos” en los comentarios del código.
 7. Si el equipo aprueba la entrega, crear la etiqueta formal de versión; no declarar publicada `v1.0.0` antes de esa aprobación.
 
-**Conclusión:** el proyecto cuenta con estructura documental y funcional principal, 26 pruebas automatizadas aprobadas en la copia de trabajo local y pruebas manuales parciales satisfactorias. No es correcto afirmar todavía que todos los criterios están cerrados: falta integrar la última corrección, repetir CI, completar la aceptación manual y preparar la sustentación.
+**Conclusión:** el proyecto cuenta con estructura documental y funcional principal, 26 pruebas automatizadas aprobadas en la copia de trabajo local, corrección del estado inicial integrada en `main` con GitHub Actions exitoso y pruebas manuales de registro/comprobante para los cuatro tipos. No es correcto afirmar todavía que todos los criterios están cerrados: faltan validaciones manuales de límites, una nueva ejecución local documentada sobre la versión integrada y la preparación de la sustentación.

@@ -1,77 +1,87 @@
 # Matriz de cumplimiento de la rúbrica
 
-Esta matriz compara la rúbrica del proyecto integrador con los archivos y funcionalidades presentes en la rama `desarrollo`. Un requisito funcional solo se marca completo cuando se ejecutan las pruebas y se comprueba su funcionamiento.
+Esta matriz contrasta los criterios de la guía del proyecto con los archivos y el funcionamiento documentado del repositorio. La revisión se actualizó después de integrar el proyecto en `main` y verificar la ejecución de GitHub Actions.
 
-**Estados:** Existe = evidencia presente; Parcial = falta información o pruebas; Pendiente = sin evidencia suficiente; Por validar = el documento o código existe, pero requiere ejecución o revisión.
+**Estados:** Cumple = evidencia verificable en el repositorio o en la ejecución automatizada; Parcial = existe evidencia, pero falta un elemento solicitado o una validación; Pendiente = requiere una acción o evidencia que todavía no está registrada.
 
 ## 1. Entregables documentales
 
-| N.º | Requisito | Evidencia actual | Estado |
+| N.º | Criterio de la guía | Evidencia | Estado |
 |---:|---|---|---|
-| 1 | Integrantes | Tabla en `README.md` con los cinco nombres, programas y roles | Existe |
-| 2 | Programa académico, habilidades y fortalezas | README con programas académicos y roles; por decisión del equipo no se publican fortalezas individuales. La rúbrica sí solicita habilidades y fortalezas, por lo que este criterio queda parcial. | Parcial |
-| 3 | Nombre, descripción e imagen representativa | Nombre y descripción en README; logo vectorial e imagen representativa del proyecto en `images/` | Existe |
-| 4 | Licencia del software | Archivo `LICENSE` con licencia MIT | Existe |
-| 5 | Reporte de visión | `docs/reporte_vision.md` | Por validar |
-| 6 | Requisitos funcionales y no funcionales | `docs/especificacion_requisitos.md` | Por validar |
-| 7 | Plan, cronograma/Gantt y presupuesto | `docs/plan_proyecto.md` | Por validar |
-| 8 | Plan de versionado y avance en días | `docs/plan_versionado.md` | Por validar |
-| 9 | Código del algoritmo dentro de `src/` | `main.py`, `sistema.py`, `validaciones.py`, `archivos.py`, `reportes.py` | Por validar |
-| 10 | Manual de usuario dentro de `docs/` | `docs/manual_de_usuario.md` y checklist `docs/pruebas_aceptacion.md` | Parcial; falta ejecutar la revisión paso a paso |
-| 11 | Estructura GitHub | `src/`, `docs/`, `images/`, `data/` y `tests/` | Existe |
-| 12 | Sustentación con programa ejecutable y dominio del código | Requiere ejecución final y preparación del equipo | Pendiente |
-| 13 | Fechas y documentos de las entregas | Se debe confirmar el cronograma real y conservar evidencias | Pendiente |
+| 1 | Integrantes del equipo | Cinco integrantes, programa académico y roles en `README.md` | Cumple |
+| 2 | Programa académico, habilidades y fortalezas | Se incluyen los programas y roles. Las fortalezas individuales no se publican por decisión del equipo; la guía las solicita expresamente. | Parcial |
+| 3 | Nombre, descripción e imagen representativa | Nombre, descripción, logo e imagen del proyecto en `README.md` y `images/` | Cumple |
+| 4 | Licencia | Archivo `LICENSE` con licencia MIT | Cumple |
+| 5 | Reporte de visión | `docs/reporte_vision.md` | Cumple como entregable presente; revisar con el equipo antes de sustentar |
+| 6 | Requisitos funcionales y no funcionales | `docs/especificacion_requisitos.md` | Cumple como entregable presente |
+| 7 | Plan de proyecto, cronograma/Gantt y presupuesto | `docs/plan_proyecto.md`; estimación de 50 horas, presupuesto y cronograma | Parcial: faltan horas reales por integrante y confirmar el inicio real del proyecto |
+| 8 | Plan de versionado y avance en días | `docs/plan_versionado.md`; convención, hitos y días estimados | Parcial: el día 0 (15/10/2026) sigue siendo provisional; no hay etiqueta formal v1.0.0 |
+| 9 | Código fuente dentro de `src/` | `main.py`, `sistema.py`, `validaciones.py`, `archivos.py`, `reportes.py` | Cumple |
+| 10 | Manual de usuario dentro de `docs/` | `docs/manual_de_usuario.md` y checklist `docs/pruebas_aceptacion.md` | Parcial: manual presente; falta completar y registrar la aceptación manual |
+| 11 | Repositorio con carpetas requeridas | `src/`, `docs/`, `images/`, `data/`; además `tests/` | Cumple |
+| 12 | Sustentación: programa ejecutable y dominio del código | Código integrado y pruebas automatizadas aprobadas; la preparación oral corresponde al equipo | Parcial: falta registrar el ensayo y la aceptación manual del equipo |
+| 13 | Fechas y entregas de la guía | Documentos de proyecto y versionado presentes; cronograma histórico conservado | Parcial: el equipo debe confirmar fechas reales y conservar evidencia de entregas |
 
-## 2. Acta única del equipo
+## 2. Acta del equipo
 
-El equipo conserva un solo documento combinado: `docs/actas/Acta_de_entendimiento_publica.pdf`. El profesor confirmó que debe entregarse una sola acta que integre entendimiento, colaboración y responsabilidad. El documento, fechado el 22/08/2026, reúne los objetivos comunes, expectativas individuales, acuerdos de trabajo y comunicación, resolución de conflictos y distribución de responsabilidades. Los nombres indicados por el equipo para el README son Víctor Silgado y Sebastián Cardona.
+El repositorio contiene una copia pública del acta combinada en `docs/actas/Acta_de_entendimiento_publica.pdf`. Según lo informado por el equipo, los originales firmados ya fueron enviados al profesor. La copia pública se conserva sin firmas manuscritas ni números de identificación; no se deben publicar los originales privados.
 
-La copia pública omite firmas manuscritas y números de identificación personal. El original firmado debe mantenerse en un medio privado y remitirse al docente por un canal privado si lo solicita.
-
-| Componente incluido | Evidencia | Estado |
+| Componente | Evidencia | Estado |
 |---|---|---|
-| Entendimiento | Objetivos comunes y expectativas de los cinco integrantes | Incluido |
-| Colaboración | Canales de comunicación, normas de trabajo y resolución de conflictos | Incluido |
-| Responsabilidad | Plan de trabajo con ocupación y tarea asignada a cada uno de los cinco integrantes; acuerdos generales de cumplimiento de plazos | Incluido en el acta combinada |
-| Firmas y aceptación | Se encuentran en el original recibido, omitidas de la copia pública | Original privado; entregar al docente si lo solicita |
-| Reuniones de seguimiento | El acta registra la reunión del 22/08/2026 | Falta evidencia de reuniones posteriores si se realizaron |
+| Entendimiento | Objetivos comunes y expectativas del equipo | Cumple |
+| Colaboración | Acuerdos de trabajo, comunicación y resolución de conflictos | Cumple |
+| Responsabilidad | Distribución de responsabilidades y compromisos | Cumple |
+| Firmas y entrega al docente | Originales firmados enviados al profesor, según confirmación del usuario; copia pública sin datos sensibles | Cumple según confirmación del equipo |
+| Seguimiento de reuniones | El acta registra la reunión inicial del 22/08/2026 | Parcial: no se adjuntan actas de reuniones posteriores |
 
-**Confirmación del docente:** el profesor indicó que se debe presentar una sola acta que integre las tres dimensiones. Por tanto, el documento combinado es el formato acordado para esta entrega; se conserva un PDF público sin firmas ni números de identificación y el original firmado se mantiene en privado.
+## 3. Requisitos funcionales del programa
 
-## 3. Funcionalidades del programa
-
-| Requisito | Implementación en `desarrollo` | Estado |
+| Criterio | Evidencia en el código | Estado |
 |---|---|---|
-| Menú principal de cinco opciones | `src/main.py`, `src/sistema.py` y prueba de ejecución del menú | Prueba automatizada aprobada; revisión visual manual pendiente |
-| Registro con validaciones | `src/sistema.py`, `src/validaciones.py` y pruebas de aceptación con entradas simuladas | Pruebas automatizadas aprobadas; falta recorrido manual del equipo |
-| ID independiente por tipo | `src/archivos.py`; prueba de consecutivos independientes | Pruebas automatizadas aprobadas |
-| Cuatro archivos planos | Prueba automatizada de Petición, Queja, Reclamo y Sugerencia; verifica creación y consecutivos independientes | Pruebas automatizadas aprobadas |
-| Fecha máxima de 30 días | `src/archivos.py`; prueba de cálculo de fecha límite | Pruebas automatizadas aprobadas |
-| Estado inicial y flujo de estados | `src/archivos.py`; prueba de transiciones | Pruebas automatizadas aprobadas |
-| Consulta de PQRS y radicado | `src/sistema.py`, `src/archivos.py` y prueba de consulta general desde el menú | Pruebas automatizadas aprobadas; falta aceptación manual del equipo |
-| Cambio de estado | `src/archivos.py`; prueba de transición desde el menú y de persistencia si falla el TXT actualizado | Pruebas automatizadas aprobadas |
-| Radicado TXT de 120 caracteres | `src/archivos.py`; prueba de ancho, N/A y exclusión de descripción | Pruebas automatizadas aprobadas |
-| Estadística obligatoria y cinco adicionales | `src/reportes.py` y `src/sistema.py`; prueba de los seis indicadores y del caso sin datos | Pruebas automatizadas aprobadas; falta revisión manual del equipo |
+| Menú de cinco opciones | `src/sistema.py` y prueba automatizada del menú | Cumple en pruebas automatizadas |
+| Registro y validación de datos | `src/sistema.py`, `src/validaciones.py` | Cumple en pruebas automatizadas |
+| Cuatro archivos planos independientes | `src/archivos.py`; Peticion.txt, Queja.txt, Reclamo.txt y Sugerencia.txt | Cumple en pruebas automatizadas |
+| Consecutivo independiente por tipo | Cálculo del siguiente ID dentro del archivo de cada tipo | Cumple en pruebas automatizadas |
+| Fecha máxima de respuesta de 30 días calendario | Cálculo a partir de la fecha de radicación | Cumple en pruebas automatizadas |
+| Estado inicial y transiciones | Registrada → En proceso → Solucionada | Cumple en pruebas automatizadas |
+| Consulta por tipo y consecutivo | Consulta individual y resumen general | Cumple en pruebas automatizadas |
+| Radicado TXT de 120 caracteres | Generación de comprobante; exclusión de descripción y dirección N/A | Cumple en pruebas automatizadas |
+| Estadística obligatoria y cinco adicionales | Seis indicadores en `src/reportes.py` | Cumple en pruebas automatizadas |
 
-## 4. Programación y pruebas
+## 4. Criterios de programación
 
 | Criterio | Evidencia | Estado |
 |---|---|---|
-| Clases y objetos | Clases `c_sistema`, `c_validaciones`, `c_archivos`, `c_reportes` | Existe |
-| Comprensión de listas | Utilizada en almacenamiento y reportes | Existe |
-| Modularización | Archivos separados para menú, validaciones, persistencia y reportes | Existe |
-| Comentarios y documentación | Docstrings y comentarios de módulos y métodos | Por validar |
-| Pruebas automatizadas | `tests/test_core.py`, `tests/test_aceptacion.py` y GitHub Actions | 24/24 aprobadas en Ubuntu y Windows, Python 3.12; incluye 7 pruebas automatizadas de aceptación |
-| Protección de datos generados | `.gitignore` excluye datos y radicados locales | Existe |
+| Clases y objetos | `c_sistema`, `c_validaciones`, `c_archivos`, `c_reportes` | Cumple |
+| Comprensión de listas | Usada en almacenamiento y reportes | Cumple |
+| Modularización | Módulos separados para interacción, validación, persistencia y reportes | Cumple |
+| Prefijo `c_` para clases con nombre asociado al archivo | Las clases de los módulos principales usan el prefijo. `src/main.py` es el punto de entrada y define la función `main()`, no una clase `c_main`. | Parcial / confirmar interpretación con el profesor |
+| Comentarios del código con múltiples adjetivos para cada elemento | Los módulos tienen comentarios identificadores, pero no hay comentarios descriptivos extensos para cada elemento. La redacción de este criterio en la guía es ambigua y debe confirmarse con el profesor. | Parcial |
+| Pruebas automatizadas | `tests/test_core.py`, `tests/test_aceptacion.py` y GitHub Actions | Cumple: 24/24 en Ubuntu y Windows, Python 3.12 |
+| Protección de datos generados | `.gitignore` excluye datos y radicados locales | Cumple |
 
 ## 5. Evidencia de integración continua
 
-La ejecución del 7 de noviembre de 2026 (commit `31686c6027e831cfc87d10fe6642c32f1c087e79`) completó correctamente las 23 pruebas en `ubuntu-latest` y `windows-latest`, con Python 3.12. La suite incluye ocho pruebas de aceptación con entradas simuladas y almacenamiento temporal: registro de los cuatro tipos, rechazo y reintento de datos inválidos, persistencia al reabrir el gestor, consulta general, radicados, transiciones de estado y estadísticas. [Ver ejecución de GitHub Actions](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/42411052950). Esta evidencia automatizada no sustituye la revisión manual en el computador del equipo.
+La integración de `desarrollo` en `main` se realizó mediante el pull request [#1](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/pull/1), con commit integrado `661178d0d8a7a0c1529ff4223c2328fe3838f621`.
 
-## 6. Prueba de aceptación pendiente
+La ejecución de GitHub Actions asociada a `main` terminó correctamente el 28 de noviembre de 2026 (hora de Colombia). Los dos trabajos finalizaron con éxito:
 
-Se creó `tests/test_aceptacion.py` y sus siete pruebas automatizadas pasaron en Ubuntu y Windows. El checklist `docs/pruebas_aceptacion.md` conserva los pasos de revisión manual para el equipo; deben ejecutarse con datos ficticios en su computador, registrar fecha, versión y resultado, y documentar cualquier incidencia antes de marcar la aceptación manual como aprobada.
+- Ubuntu: aprobado.
+- Windows: aprobado.
+- Python: 3.12.
+- Resultado documentado por el proyecto: 24 pruebas aprobadas (16 generales y 8 de aceptación).
 
-## 7. Criterio para el cierre
+[Consultar ejecución de GitHub Actions](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/46224267761).
 
-No se marcará como completo un requisito funcional hasta ejecutar las pruebas automatizadas y verificar manualmente el registro, consulta, actualización del estado, radicado y estadísticas con datos de prueba. Los documentos deben revisarse con el equipo antes de la entrega.
+La aprobación de pruebas automatizadas no sustituye la ejecución manual del programa por parte del equipo.
+
+## 6. Pendientes para cerrar la evaluación
+
+1. Completar el apartado de habilidades y fortalezas solo con información aprobada por cada integrante. No se inventan perfiles.
+2. Registrar las horas reales de trabajo y confirmar la fecha de inicio usada para el conteo de días.
+3. Ejecutar y completar el checklist manual en `docs/pruebas_aceptacion.md`, con datos ficticios.
+4. Realizar un ensayo de sustentación en el que todos los integrantes puedan explicar el flujo y los módulos.
+5. Consultar al profesor si el criterio de prefijo exige una clase `c_main` en `main.py` y qué espera exactamente con “múltiples adjetivos” en los comentarios del código.
+6. Si el equipo aprueba la entrega, crear la etiqueta formal de versión; no se declara publicada `v1.0.0` mientras siga pendiente esa aprobación.
+
+**Conclusión:** el repositorio contiene la estructura documental y funcional principal, y la integración continua está aprobada en ambas plataformas. Todavía no es correcto afirmar que cumple absolutamente todos los criterios: permanecen parciales los puntos de fortalezas individuales, registro de horas/fechas, aceptación manual, preparación de sustentación y dos instrucciones ambiguas de programación.

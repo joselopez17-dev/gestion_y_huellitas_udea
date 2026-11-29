@@ -22,7 +22,7 @@ Tomando provisionalmente el 15 de octubre como día 0, el 7 de noviembre corresp
 |---|---|---:|---|---|
 | v0.0.1 | 20 oct 2026 | 5 | Primeros ajustes registrados en GitHub sobre el README del proyecto | Evidencia en historial |
 | v0.1.0 | 7 nov 2026 | 23 | Organización documental, matriz de rúbrica, acta combinada pública y estructura de carpetas | Incorporado en `main` |
-| v0.2.0 | 7 nov 2026 | 23 | Implementación de validaciones.py, archivos.py, reportes.py y menú principal | Incorporado en desarrollo |
+| v0.2.0 | 7 nov 2026 | 23 | Implementación de validaciones.py, archivos.py, reportes.py y menú principal | Incorporado en `main` |
 | v0.2.1 | 7 nov 2026 | 23 | Pruebas de validaciones, almacenamiento, consulta, cambio de estado, estadísticas y radicado | 13 pruebas aprobadas antes de los últimos ajustes |
 | v0.2.2 | 7 nov 2026 | 23 | Corrección de registro y cambio de estado cuando falla la generación del radicado; promedio muestra “Sin datos” cuando corresponde | 16 pruebas aprobadas en Ubuntu y Windows con Python 3.12 |
 | v0.2.3 | 7 nov 2026 | 23 | Se agregan ocho pruebas automatizadas de aceptación con datos ficticios: menú, registro, validaciones, persistencia, consulta, radicado, estados y estadísticas | 24 pruebas aprobadas en Ubuntu y Windows con Python 3.12 |

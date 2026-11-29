@@ -118,4 +118,4 @@ El módulo c_reportes calcula:
 | src/archivos.py | c_archivos | Consecutivos, lectura, escritura, consulta, estados y radicados |
 | src/reportes.py | c_reportes | Cálculo de estadísticas |
 
-El algoritmo descrito corresponde a la implementación de la rama desarrollo; debe mantenerse sincronizado con los cambios y las pruebas del código.
+El algoritmo descrito corresponde a la implementación integrada en `main`. Debe mantenerse sincronizado con los cambios y las pruebas del código.

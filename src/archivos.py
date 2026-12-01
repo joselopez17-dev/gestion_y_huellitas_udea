@@ -111,40 +111,82 @@ def actualizar_registro(tipo, identificador, nuevo_estado):
     return encontrado
 
 
-def construir_radicado(registro):
-    lineas = []
-    lineas.append("GESTIÓN Y HUELLITAS UDEA".center(118))
-    lineas.append("COMPROBANTE DE RADICACIÓN DE PQRS".center(118))
-    lineas.append("-" * 118)
-    campos = [
-        ("Consecutivo", registro["id"]),
-        ("Tipo de solicitud", registro["tipo_solicitud"]),
-        ("Fecha de radicación", registro["fecha_radicacion"]),
-        ("Fecha de registro", registro["fecha_registro_sistema"]),
-        ("Fecha máxima de respuesta", registro["fecha_maxima_respuesta"]),
-        ("Estado", registro["estado_inicial"]),
-        ("Nombre", registro["nombre_completo"]),
-        ("Documento", registro["tipo_documento"] + " " + registro["numero_documento"]),
-        ("Teléfono", registro["telefono_contacto"]),
-        ("Correo", registro["correo_electronico"]),
-        ("Dirección", registro["direccion"] or "N/A"),
-        ("Canal", registro["canal_recepcion"]),
-        ("Mascota", registro["tipo_mascota"]),
-        ("Campus", registro["campus_relacionado"]),
-        ("Asunto", registro["asunto_titulo"])
-    ]
-    for etiqueta, valor in campos:
-        texto = etiqueta + ": " + str(valor)
-        while len(texto) > 116:
-            lineas.append(texto[:116])
-            texto = texto[116:]
-        lineas.append(texto)
-    lineas.append("-" * 118)
+ANCHO = 120  # Ancho total de cada línea del comprobante.
+INTERIOR = ANCHO - 2  # Espacio entre los dos bordes del marco.
 
-    contenido = ""
-    for linea in lineas:
-        contenido += "|" + linea[:118].ljust(118) + "|\n"
+
+def linea_texto(texto):
+    # Devuelve una línea con bordes, de exactamente 120 caracteres.
+    return "|" + texto.ljust(INTERIOR) + "|\n"
+
+
+def linea_titulo(titulo):
+    # Devuelve una línea separadora con el título de la sección centrado.
+    return "+" + (" " + titulo + " ").center(INTERIOR, "-") + "+\n"
+
+
+def agregar_campos(contenido, campos):
+    # Agrega los pares etiqueta: valor y parte los textos largos en varias líneas.
+    for etiqueta, valor in campos:
+        texto = "  " + etiqueta + ": " + str(valor)
+        while len(texto) > INTERIOR:
+            contenido += linea_texto(texto[:INTERIOR])
+            texto = "    " + texto[INTERIOR:]
+        contenido += linea_texto(texto)
     return contenido
+
+
+def construir_radicado(registro):
+    contenido = "+" + "-" * INTERIOR + "+\n"
+    contenido += linea_texto("COMPROBANTE DE RADICACIÓN DE PQRS".center(INTERIOR))
+    contenido += linea_texto("GESTIÓN Y HUELLITAS UDEA".center(INTERIOR))
+
+    contenido += linea_titulo("DATOS DEL RADICADO")
+    contenido = agregar_campos(contenido, [
+        ("Consecutivo", registro["id"].zfill(6)),
+        ("Fecha de radicación", registro["fecha_radicacion"]),
+        ("Fecha y hora de registro", registro["fecha_registro_sistema"]),
+        ("Estado inicial", registro["estado_inicial"]),
+        ("Estado actual", registro["estado_peticion"]),
+        ("Fecha máxima de respuesta", registro["fecha_maxima_respuesta"])
+    ])
+
+    contenido += linea_titulo("DATOS DEL SOLICITANTE")
+    contenido = agregar_campos(contenido, [
+        ("Nombre completo", registro["nombre_completo"]),
+        ("Documento", registro["tipo_documento"] + " " + registro["numero_documento"]),
+        ("Teléfono", registro["telefono_contacto"] + " (" + registro["tipo_telefono"] + ")"),
+        ("Correo electrónico", registro["correo_electronico"]),
+        ("Dirección", registro["direccion"] or "N/A")
+    ])
+
+    contenido += linea_titulo("CLASIFICACIÓN")
+    contenido = agregar_campos(contenido, [
+        ("Tipo de solicitud", registro["tipo_solicitud"]),
+        ("Canal de recepción", registro["canal_recepcion"]),
+        ("Tipo de mascota", registro["tipo_mascota"]),
+        ("Campus", registro["campus_relacionado"])
+    ])
+
+    contenido += linea_titulo("RESUMEN")
+    contenido = agregar_campos(contenido, [
+        ("Asunto", registro["asunto_titulo"])
+    ])
+
+    contenido += "+" + "-" * INTERIOR + "+\n"
+    return contenido
+
+
+def exportar_estadisticas(lineas):
+    # Guarda las estadísticas en un archivo de texto dentro de data/.
+    if not os.path.exists("data"):
+        os.makedirs("data")
+    ruta = "data/estadisticas.txt"
+    archivo = open(ruta, "w", encoding="utf-8")
+    for linea in lineas:
+        archivo.write(linea + "\n")
+    archivo.close()
+    return ruta
 
 
 def guardar_radicado(registro):

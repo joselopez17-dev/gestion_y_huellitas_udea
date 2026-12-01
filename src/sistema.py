@@ -1,7 +1,5 @@
 # Opciones y funcionamiento del sistema.
 
-import sys
-
 from .archivos import c_archivos
 from .reportes import c_reportes
 from .validaciones import c_validaciones
@@ -269,51 +267,6 @@ class c_sistema:
             print(f" - {nombre}: {ruta}")
         print("\nPuede abrir las imágenes desde la carpeta 'reportes'.")
 
-    def mostrar_estadisticas(self):
-        """Muestra los seis indicadores numéricos de seguimiento."""
-        print("\\n ESTADÍSTICAS DE GESTIÓN")
-        print("=" * 56)
-        promedio = self.reportes.calcular_promedio_dias_respuesta()
-        if promedio is None:
-            print("1. Promedio de días de respuesta: Sin datos de PQRS solucionadas.")
-        else:
-            print(f"1. Promedio de días de respuesta: {promedio} días")
-        print("   (Se calcula con PQRS solucionadas que tienen fecha de respuesta.)")
-        print("\\n2. Cantidad por tipo de solicitud:")
-        for tipo, cantidad in self.reportes.cantidad_por_tipo_solicitud().items():
-            print(f"   - {tipo}: {cantidad}")
-        print("\\n3. Cantidad por tipo de mascota:")
-        for mascota, cantidad in self.reportes.cantidad_por_tipo_mascota().items():
-            print(f"   - {mascota}: {cantidad}")
-        print("\\n4. Distribución por estado:")
-        for estado, cantidad in self.reportes.cantidad_por_estado().items():
-            print(f"   - {estado}: {cantidad}")
-        antigua = self.reportes.pqrs_mas_antigua_activa()
-        print("\\n5. PQRS activa más antigua:")
-        if antigua:
-            print(
-                f"   - {antigua.get('tipo_solicitud')} #{int(antigua.get('id', 0)):06d}, "
-                f"radicada el {antigua.get('fecha_radicacion')}: "
-                f"{antigua.get('asunto_titulo', 'Sin asunto')}"
-            )
-        else:
-            print("   - No hay PQRS activas.")
-        proximas = self.reportes.pqrs_proximas_a_vencer()
-        print("\\n6. PQRS vencidas o próximas a vencer (5 días o menos):")
-        if proximas:
-            for registro in proximas:
-                restantes = registro["dias_restantes"]
-                detalle = "vencida" if restantes < 0 else (
-                    "vence hoy" if restantes == 0 else f"vence en {restantes} día(s)"
-                )
-                print(
-                    f"   - {registro.get('tipo_solicitud')} "
-                    f"#{int(registro.get('id', 0)):06d}: {detalle} "
-                    f"(límite {registro.get('fecha_maxima_respuesta')})"
-                )
-        else:
-            print("   - No hay PQRS vencidas ni próximas a vencer.")
-
     def menu_estadisticas(self):
         while True:
             print("\n ESTADÍSTICAS Y VISUALIZACIONES")
@@ -331,10 +284,6 @@ class c_sistema:
                 print(" Opción inválida. Ingrese un número entre 1 y 3.")
 
     def ejecutar(self):
-        if hasattr(sys.stdout, "reconfigure"):
-            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        if hasattr(sys.stderr, "reconfigure"):
-            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
         try:
             self._mostrar_menu()
         except KeyboardInterrupt:

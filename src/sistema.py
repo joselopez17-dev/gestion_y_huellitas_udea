@@ -9,9 +9,10 @@ from .validaciones import (
 )
 from .archivos import (
     ARCHIVOS, preparar_archivos, guardar_pqrs, leer_registros,
-    obtener_todos, buscar_pqrs, actualizar_registro, guardar_radicado
+    obtener_todos, buscar_pqrs, actualizar_registro, guardar_radicado,
+    construir_radicado, exportar_estadisticas
 )
-from .reportes import calcular_estadisticas
+from .reportes import calcular_estadisticas, texto_estadisticas
 
 
 def pedir_opcion(mensaje, opciones):
@@ -111,8 +112,7 @@ def registrar_pqrs():
     ruta = guardar_radicado(registro)
 
     print("\nPQRS registrada correctamente.")
-    print("Consecutivo:", identificador)
-    print("Fecha máxima de respuesta:", registro["fecha_maxima_respuesta"])
+    print(construir_radicado(registro))
     print("Comprobante guardado en:", ruta)
 
 
@@ -155,6 +155,7 @@ def consultar_pqrs():
     if registro is None:
         print("No se encontró la solicitud.")
     else:
+        print(construir_radicado(registro))
         ruta = guardar_radicado(registro)
         print("Comprobante guardado en:", ruta)
 
@@ -187,35 +188,12 @@ def cambiar_estado():
 
 def mostrar_estadisticas():
     datos = calcular_estadisticas()
-    print("\nESTADÍSTICAS")
-    if datos["promedio"] is None:
-        print("No hay PQRS solucionadas para calcular el promedio.")
-    else:
-        print("Promedio de días de respuesta:", datos["promedio"])
-    print("\nCantidad por tipo:")
-    for tipo in datos["tipos"]:
-        print(tipo, ":", datos["tipos"][tipo])
-    print("\nCantidad por mascota:")
-    for mascota in datos["mascotas"]:
-        print(mascota, ":", datos["mascotas"][mascota])
-    print("\nCantidad por estado:")
-    for estado in datos["estados"]:
-        print(estado, ":", datos["estados"][estado])
-
-    antigua = datos["antigua"]
-    if antigua is None:
-        print("\nNo hay PQRS activas.")
-    else:
-        print("\nPQRS activa más antigua:", antigua["tipo_solicitud"],
-              antigua["id"], antigua["fecha_radicacion"])
-
-    print("\nPQRS vencidas o próximas a vencer:")
-    if len(datos["proximas"]) == 0:
-        print("No hay PQRS próximas a vencer.")
-    else:
-        for registro, dias in datos["proximas"]:
-            print(registro["tipo_solicitud"], registro["id"],
-                  "- días restantes:", dias)
+    lineas = texto_estadisticas(datos)
+    print()
+    for linea in lineas:
+        print(linea)
+    ruta = exportar_estadisticas(lineas)
+    print("\nEstadísticas guardadas en:", ruta)
 
 
 def mostrar_menu():
@@ -226,7 +204,7 @@ def mostrar_menu():
         print("==============================")
         print("1. Registrar PQRS")
         print("2. Consultar PQRS")
-        print("3. Cambiar estado de PQRS")
+        print("3. Registrar Cambio en PQRS")
         print("4. Ver estadísticas")
         print("5. Salir")
 

@@ -121,7 +121,7 @@ class c_validaciones:
         direccion = str(direccion).strip()
         if len(direccion) < 5 or len(direccion) > 200:
             return False
-        permitidos = " #./-"
+        permitidos = " .,;:!?¡¿()' #/-"
         for caracter in direccion:
             if not (caracter.isalnum() or caracter in permitidos):
                 return False

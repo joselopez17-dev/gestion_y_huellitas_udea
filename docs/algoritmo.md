@@ -2,7 +2,7 @@
 
 ## 1. Flujo general del programa
 
-El sistema inicia mostrando un menú de consola. El administrador puede registrar una PQRS, consultar registros, actualizar el estado, revisar las estadísticas o salir.
+El sistema inicia mostrando un menú de consola con cinco opciones. El administrador puede registrar una PQRS, consultar registros, actualizar el estado, revisar las seis estadísticas o salir.
 
 ~~~mermaid
 flowchart TD
@@ -118,4 +118,4 @@ El módulo c_reportes calcula:
 | src/archivos.py | c_archivos | Consecutivos, lectura, escritura, consulta, estados y radicados |
 | src/reportes.py | c_reportes | Cálculo de estadísticas |
 
-El algoritmo descrito corresponde a la implementación integrada en `main`. Debe mantenerse sincronizado con los cambios y las pruebas del código.
+El programa se ejecuta únicamente en consola y utiliza la biblioteca estándar de Python. No necesita servidor, base de datos ni interfaz gráfica.

@@ -17,7 +17,7 @@ Este cálculo es una valoración académica del tiempo de práctica del equipo, 
 | A3 | Especificación de requisitos | 4 | $33.352 |
 | A4 | Plan de proyecto y plan de versionado | 3 | $25.014 |
 | A5 | README, logo y estructura del repositorio | 4 | $33.352 |
-| A6 | Diseño del algoritmo y de las clases | 5 | $41.690 |
+| A6 | Diseño del algoritmo | 5 | $41.690 |
 | A7 | Módulo validaciones.py | 5 | $41.690 |
 | A8 | Módulo archivos.py | 5 | $41.690 |
 | A9 | Menú, registro y radicado de 120 caracteres | 5 | $41.690 |
@@ -76,12 +76,12 @@ Este seguimiento es un corte histórico al 7 de noviembre de 2026 y diferencia l
 | A3. Especificación de requisitos | docs/especificacion_requisitos.md | Revisada; alineada con el comportamiento documentado del sistema |
 | A4. Plan de proyecto y versionado | docs/plan_proyecto.md y docs/plan_versionado.md | Elaborados; horas reales pendientes de registrar |
 | A5. README, logo y estructura | README actualizado con los cinco integrantes, programas y roles; logo vectorial e imagen representativa en images/. Nombres indicados por el equipo: Víctor Silgado y Sebastián Cardona | Parcial: el equipo decidió omitir fortalezas individuales, pero la rúbrica las solicita en este apartado |
-| A6. Diseño del algoritmo y clases | docs/algoritmo.md y clases `c_sistema`, `c_validaciones`, `c_archivos` y `c_reportes`; `src/main.py` funciona como punto de entrada con la función `main()`. | Implementado; pendiente explicación y revisión del equipo |
+| A6. Diseño del algoritmo | docs/algoritmo.md; `src/main.py` inicia el programa y `src/sistema.py` contiene el menú | Implementado; pendiente explicación y revisión del equipo |
 | A7. Validaciones | src/validaciones.py y pruebas de datos válidos e inválidos | Implementado; pruebas automatizadas aprobadas |
 | A8. Archivos | src/archivos.py; prueba de los cuatro archivos y consecutivos independientes | Implementado; pruebas automatizadas aprobadas |
 | A9. Menú, registro y radicado | src/main.py; si falla la generación del TXT después de guardar, se informa que el registro quedó almacenado | Implementado; prueba de regresión aprobada; pendiente aceptación del equipo |
 | A10. Reportes | src/reportes.py y pruebas de las seis estadísticas; promedio sin datos identificado como “Sin datos” | Implementado; pruebas automatizadas aprobadas |
-| A11. Pruebas y correcciones | tests/test_core.py, tests/test_aceptacion.py y GitHub Actions; 24 pruebas en total, incluidas 8 pruebas automatizadas de aceptación | 24 pruebas aprobadas en Ubuntu y Windows, Python 3.12; revisión manual del equipo pendiente |
+| A11. Pruebas y correcciones | tests/test_core.py, tests/test_aceptacion.py y GitHub Actions; 10 pruebas en total (9 de funciones principales y 1 de registro desde el menú) | 10 pruebas aprobadas en ejecución local; confirmar la ejecución de GitHub Actions; revisión manual del equipo pendiente |
 | A12. Manual de usuario | docs/manual_de_usuario.md | Borrador revisado; pendiente ejecutar la guía de uso paso a paso en el computador del equipo |
 | A13. Revisión final y sustentación | Ocho pruebas automatizadas de aceptación aprobadas; checklist manual en docs/pruebas_aceptacion.md. La preparación técnica de la sustentación se realiza con el equipo y no se publica una guía adicional en el repositorio. | Parcial: falta recorrido manual del equipo, registrar evidencias y ensayar respuestas sobre todo el código |
 
@@ -99,7 +99,7 @@ Registrar las horas reales por integrante y actividad en las reuniones del equip
 
 ## 5. Cierre e integración posterior
 
-El 28 de noviembre de 2026 (hora de Colombia), el contenido de `desarrollo` se integró en `main` mediante el pull request [#1](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/pull/1). La integración continua de `main` terminó correctamente con 24 pruebas aprobadas en Ubuntu y Windows, Python 3.12 ([ejecución](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/46224267761)).
+El 28 de noviembre de 2026 (hora de Colombia), el contenido de `desarrollo` se integró en `main` mediante el pull request [#1](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/pull/1). Después de esa integración se simplificó el código y la suite pasó a 10 pruebas; el resultado de GitHub Actions debe verificarse de nuevo con la versión actual.
 
 La revisión manual del equipo y el registro de resultados en `docs/pruebas_aceptacion.md` deben conservarse como evidencia separada. Las fechas del cronograma y el corte histórico del 7 de noviembre se mantienen sin alteración; las horas reales deben completarse con los registros del equipo.
 

@@ -16,7 +16,7 @@ Esta matriz distingue los entregables del proyecto de las características de la
 | Código fuente | Carpeta src/ | Simplificado |
 | Manual de usuario | docs/manual_de_usuario.md | Actualizado |
 | Algoritmo | docs/algoritmo.md | Actualizado |
-| Pruebas de aceptación | docs/pruebas_aceptacion.md | Actualizar con los resultados de la nueva versión |
+| Pruebas de aceptación | docs/pruebas_aceptacion.md | Actualizado; aceptación manual pendiente |
 
 ## 2. Funciones de la versión simplificada
 
@@ -48,13 +48,13 @@ Esta matriz distingue los entregables del proyecto de las características de la
 
 ## 4. Pruebas
 
-Se actualizaron las pruebas automatizadas para utilizar las funciones nuevas. La suite debe ejecutarse en la rama desarrollo con:
+La suite automatizada contiene 10 pruebas. En la ejecución local de la copia reconstruida desde los archivos recibidos, las 10 pruebas pasaron. Para repetir la ejecución:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-El flujo de GitHub Actions se ejecuta automáticamente al subir cambios a desarrollo y prueba en Ubuntu y Windows con Python 3.12. El resultado de esa ejecución debe revisarse antes de declarar la versión lista.
+El flujo de GitHub Actions está configurado para ejecutar las pruebas en Ubuntu y Windows con Python 3.12. El resultado de la ejecución correspondiente a esta actualización debe revisarse antes de declarar la versión lista.
 
 ## 5. Nota académica
 

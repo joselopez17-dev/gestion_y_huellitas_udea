@@ -37,7 +37,7 @@ Las pruebas revisan:
 
 ## 4. Estado de las pruebas
 
-La suite actual tiene 10 pruebas y todas pasan en ejecución local. Registra aquí el resultado de GitHub Actions cuando esté disponible.
+La suite actual tiene 10 pruebas y todas pasan en ejecución local. Este resultado corresponde a la ejecución local de la copia reconstruida a partir de los archivos recibidos. Registra aquí el resultado de GitHub Actions cuando esté disponible.
 
 ## 5. Protección de datos
 

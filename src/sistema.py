@@ -189,7 +189,7 @@ class c_sistema:
         )
         identificador = self._pedir_validado(
             "Consecutivo de la PQRS: ",
-            lambda valor: valor.isdigit() and int(valor) > 0,
+            c_validaciones.validar_identificador,
             "Ingrese un consecutivo entero positivo.", transformar=int,
         )
         registro = self.archivos.buscar_pqrs(identificador, tipo)

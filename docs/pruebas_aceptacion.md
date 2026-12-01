@@ -2,7 +2,7 @@
 
 ## 1. Alcance
 
-Esta versión utiliza funciones sencillas, archivos de texto separados por el carácter `|` y estadísticas numéricas. Se retiraron las clases, los objetos y las gráficas.
+Esta versión utiliza funciones sencillas, archivos de texto separados por el carácter `|` y estadísticas numéricas. No se usan clases, objetos ni gráficas, por indicación del docente.
 
 ## 2. Ejecutar las pruebas
 
@@ -20,21 +20,24 @@ Las pruebas revisan:
 - Cambio de estado permitido.
 - Cálculo de estadísticas.
 - Registro desde las preguntas del programa y creación del comprobante.
+- Comprobante con líneas de exactamente 120 caracteres (también con textos largos), teléfono con su tipo y N/A en la dirección.
+- Varias PQRS activas con la misma fecha más antigua.
+- Exportación de las estadísticas a un archivo de texto.
 
 ## 3. Verificación manual pendiente
 
 - [ ] Ejecutar el menú y seleccionar las cinco opciones.
 - [ ] Registrar una solicitud de cada tipo.
 - [ ] Confirmar que los cuatro archivos se creen en data/.
-- [ ] Consultar una solicitud y generar su comprobante.
+- [ ] Consultar una solicitud y ver su radicado en pantalla.
 - [ ] Verificar que cada línea del comprobante tenga 120 caracteres.
 - [ ] Cambiar el estado siguiendo Registrada → En proceso → Solucionada.
-- [ ] Revisar las seis estadísticas.
+- [ ] Revisar las seis estadísticas y el archivo `data/estadisticas.txt`.
 - [ ] Confirmar que los archivos de prueba no contienen datos personales reales.
 
 ## 4. Estado de las pruebas
 
-Las pruebas anteriores correspondían a la implementación basada en clases y objetos y no deben utilizarse como evidencia de que esta versión simplificada funciona. La suite fue reescrita; registra aquí el resultado de la nueva ejecución local y de GitHub Actions cuando esté disponible.
+La suite actual tiene 10 pruebas y todas pasan en ejecución local. Registra aquí el resultado de GitHub Actions cuando esté disponible.
 
 ## 5. Protección de datos
 

@@ -18,6 +18,10 @@ class c_sistema:
             print(f" {error}")
 
     @staticmethod
+    def validar_identificador(valor):
+        return valor.isdigit() and int(valor) > 0
+
+    @staticmethod
     def _pedir_opcion(
         mensaje, opciones, error="Seleccione una opción de la lista.", mostrar_opciones=False
     ):
@@ -42,7 +46,7 @@ class c_sistema:
         tipo_documento = self._pedir_validado(
             "Tipo de documento (CC, TI, CE, PP, NIT): ",
             c_validaciones.validar_tipo_documento, "Tipo de documento no válido.",
-            transformar=lambda valor: valor.upper(),
+            transformar=str.upper,
         )
         numero_documento = self._pedir_validado(
             "Número de documento (3 a 15 dígitos): ",
@@ -164,7 +168,7 @@ class c_sistema:
             self._mostrar_resumen_registros(self.archivos.listar_por_tipo(tipo))
         identificador = self._pedir_validado(
             "Ingrese el consecutivo que desea consultar: ",
-            lambda valor: valor.isdigit() and int(valor) > 0,
+            c_validaciones.validar_identificador,
             "Ingrese un consecutivo entero positivo.", transformar=int,
         )
         registro = self.archivos.buscar_pqrs(identificador, tipo)

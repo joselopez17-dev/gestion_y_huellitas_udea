@@ -48,7 +48,7 @@ El repositorio contiene una copia pública del acta combinada en `docs/actas/Act
 | Radicado TXT de 120 caracteres | Generador con aserción de ancho; pruebas automatizadas; comprobantes manuales revisados | Cumple para la generación probada |
 | Estado inicial en el comprobante | PR #6 integrado en `main`; nuevos comprobantes de Petición, Queja, Reclamo y Sugerencia muestran `Registrada`; GitHub Actions del commit del PR aprobó | Cumple |
 | Estadística obligatoria y cinco adicionales | Seis indicadores en `src/reportes.py`; consulta manual y pruebas automatizadas | Cumple |
-| Visualizaciones | Cuatro gráficas PNG generadas y observadas | Cumple en la sesión manual |
+| Visualizaciones | La guía no las exige; se retiraron para mantener el programa centrado en la consola y las seis estadísticas | No aplica |
 
 ## 4. Criterios de programación
 
@@ -59,7 +59,7 @@ El repositorio contiene una copia pública del acta combinada en `docs/actas/Act
 | Modularización | Módulos separados para interacción, validación, persistencia y reportes | Cumple |
 | Prefijo `c_` para clases con nombre asociado al archivo | Las clases de los módulos principales usan el prefijo. `src/main.py` es el punto de entrada y define la función `main()`, no una clase `c_main`. | Parcial / confirmar interpretación con el profesor |
 | Comentarios del código con múltiples adjetivos para cada elemento | La redacción de este criterio en la guía es ambigua; debe confirmarse con el profesor qué comentarios espera exactamente. | Parcial / confirmar interpretación con el profesor |
-| Pruebas automatizadas locales | `tests/test_core.py`, `tests/test_aceptacion.py`, `tests/test_graficas.py`; salida local compartida | Cumple: 26/26 en Windows el 29/11/2026 |
+| Pruebas automatizadas locales | `tests/test_core.py`, `tests/test_aceptacion.py`; salida local compartida de una versión anterior | Cumple: 26/26 en Windows el 29/11/2026 |
 | Integración continua | Ejecución histórica de GitHub Actions | Cumple para la versión anterior: 24/24 en Ubuntu y Windows, Python 3.12. Repetir CI tras integrar los últimos cambios. |
 | Protección de datos generados | `.gitignore` excluye datos y radicados locales | Cumple |
 
@@ -76,15 +76,15 @@ La ejecución de GitHub Actions asociada a `main` terminó correctamente el 28 d
 
 [Consultar ejecución histórica de GitHub Actions](https://github.com/joselopez17-dev/gestion_y_huellitas_udea/actions/runs/46224267761).
 
-El 29 de noviembre de 2026, en una copia de trabajo local con Windows, se ejecutó `python -m unittest discover -s tests -v` y se obtuvieron **26/26 pruebas aprobadas**, incluidas dos pruebas de gráficas. Esta salida no corresponde a GitHub Actions y no identifica el commit local.
+El 29 de noviembre de 2026, en una copia de trabajo local con Windows, se ejecutó `python -m unittest discover -s tests -v` y se obtuvieron **26/26 pruebas aprobadas**, en una versión anterior del proyecto. Esta salida no corresponde a GitHub Actions y no identifica el commit local. Después de retirar las gráficas, se debe ejecutar nuevamente la suite actual.
 
-En la sesión manual se verificaron el registro y los comprobantes de los cuatro tipos (Petición, Queja, Reclamo y Sugerencia), consecutivos independientes, consulta general, transiciones de estado, estadísticas, generación de las cuatro gráficas y existencia de los cuatro archivos de datos. Los comprobantes nuevos revisados mostraron `Registrada` como estado inicial.
+En la sesión manual se verificaron el registro y los comprobantes de los cuatro tipos (Petición, Queja, Reclamo y Sugerencia), consecutivos independientes, consulta general, transiciones de estado, estadísticas y existencia de los cuatro archivos de datos. Los comprobantes nuevos revisados mostraron `Registrada` como estado inicial.
 
 El detalle y el alcance de cada prueba están en `docs/pruebas_aceptacion.md`. La prueba manual de registro y comprobante para los cuatro tipos está completada; la aceptación global del equipo todavía requiere cerrar otras validaciones y la preparación de sustentación.
 
 ## 6. Pendientes para cerrar la evaluación
 
-1. Repetir localmente la suite completa en la versión integrada en `main` y guardar la salida de las 26 pruebas.
+1. Repetir localmente la suite completa en la versión actual de `main` y guardar la salida de las pruebas.
 2. Completar las validaciones manuales de límites de nombre, documento, teléfono, correo, asunto y descripción.
 3. Verificar que la carpeta local `data/` y sus comprobantes no contengan datos reales antes de cualquier captura o entrega; `.gitignore` excluye `data/*.txt` y `data/radicados/` del control de versiones.
 4. Registrar las horas reales por integrante si la guía las exige; no inventar cifras.

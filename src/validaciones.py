@@ -23,7 +23,7 @@ CAMPUS = [
 
 
 def normalizar_opcion(valor):
-    valor = valor.lower().strip()
+    valor = valor.lower().strip().rstrip(".")
     valor = valor.replace("á", "a").replace("é", "e")
     valor = valor.replace("í", "i").replace("ó", "o")
     valor = valor.replace("ú", "u")
@@ -38,7 +38,7 @@ def validar_opcion(valor, opciones):
             return opcion
 
     if opciones == CAMPUS:
-        if valor in ["ciudad universitaria", "campus central"]:
+        if valor in ["ciudad universitaria", "campus central", "campus medellin"]:
             return CAMPUS[0]
         elif valor == "robledo":
             return CAMPUS[1]

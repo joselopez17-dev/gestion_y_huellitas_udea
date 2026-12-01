@@ -22,10 +22,41 @@ CAMPUS = [
 ]
 
 
+def normalizar_opcion(valor):
+    valor = valor.lower().strip()
+    valor = valor.replace("á", "a").replace("é", "e")
+    valor = valor.replace("í", "i").replace("ó", "o")
+    valor = valor.replace("ú", "u")
+    return valor
+
+
 def validar_opcion(valor, opciones):
+    valor = normalizar_opcion(valor)
+
     for opcion in opciones:
-        if valor.lower() == opcion.lower():
+        if valor == normalizar_opcion(opcion):
             return opcion
+
+    if opciones == CAMPUS:
+        if valor in ["ciudad universitaria", "campus central"]:
+            return CAMPUS[0]
+        elif valor == "robledo":
+            return CAMPUS[1]
+        elif valor in ["area de la salud", "campus salud"]:
+            return CAMPUS[2]
+        elif valor == "sede de posgrado":
+            return CAMPUS[3]
+        elif valor == "san ignacio":
+            return CAMPUS[4]
+        elif valor == "antigua escuela de derecho":
+            return CAMPUS[5]
+        elif valor == "edificio antioquia":
+            return CAMPUS[6]
+        elif valor == "casas patrimoniales":
+            return CAMPUS[7]
+        elif valor == "edificio de extension":
+            return CAMPUS[8]
+
     return ""
 
 

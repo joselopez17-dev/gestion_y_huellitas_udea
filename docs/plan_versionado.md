@@ -25,7 +25,8 @@ Tomando provisionalmente el 15 de octubre como día 0, el 7 de noviembre corresp
 | v0.2.0 | 7 nov 2026 | 23 | Implementación de validaciones.py, archivos.py, reportes.py y menú principal | Incorporado en `main` |
 | v0.2.1 | 7 nov 2026 | 23 | Pruebas de validaciones, almacenamiento, consulta, cambio de estado, estadísticas y radicado | 13 pruebas aprobadas antes de los últimos ajustes |
 | v0.2.2 | 7 nov 2026 | 23 | Corrección de registro y cambio de estado cuando falla la generación del radicado; promedio muestra “Sin datos” cuando corresponde | 16 pruebas aprobadas en Ubuntu y Windows con Python 3.12 |
-| v0.2.3 | 7 nov 2026 | 23 | Se agregan ocho pruebas automatizadas de aceptación con datos ficticios: menú, registro, validaciones, persistencia, consulta, radicado, estados y estadísticas | 24 pruebas aprobadas en Ubuntu y Windows con Python 3.12 |
+| v0.2.3 | 7 nov 2026 | 23 | Se agregan pruebas automatizadas con datos ficticios | Versión previa a la simplificación del código |
+| v0.3.0 | 1 dic 2026 | 47 | Radicado con tipo de teléfono y secciones, radicado en pantalla al registrar y consultar, estadísticas exportadas a archivo, empates en la PQRS más antigua y 10 pruebas | 10 pruebas aprobadas en ejecución local |
 | v1.0.0 | Por definir | — | Versión de entrega después de revisión completa, pruebas en el equipo y aprobación grupal | Pendiente |
 
 No se asignan porcentajes de avance sin un registro real de horas. Cuando el equipo lleve el control de tiempo, el avance porcentual podrá calcularse respecto de las 50 horas estimadas en el plan de proyecto.

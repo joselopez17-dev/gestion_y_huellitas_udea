@@ -254,35 +254,6 @@ class c_sistema:
         else:
             print("   - No hay PQRS vencidas ni próximas a vencer.")
 
-    def mostrar_graficas(self):
-        print("\n GENERACIÓN DE GRÁFICAS")
-        print("=" * 56)
-        try:
-            rutas = self.reportes.generar_graficas()
-        except (OSError, RuntimeError, ValueError) as error:
-            print(f"No fue posible generar las gráficas: {error}")
-            return
-        print("Se generaron las siguientes imágenes PNG:")
-        for nombre, ruta in rutas.items():
-            print(f" - {nombre}: {ruta}")
-        print("\nPuede abrir las imágenes desde la carpeta 'reportes'.")
-
-    def menu_estadisticas(self):
-        while True:
-            print("\n ESTADÍSTICAS Y VISUALIZACIONES")
-            print("1. Consultar estadísticas numéricas")
-            print("2. Generar gráficas")
-            print("3. Volver al menú principal")
-            opcion = input("\nSeleccione una opción (1-3): ").strip()
-            if opcion == "1":
-                self.mostrar_estadisticas()
-            elif opcion == "2":
-                self.mostrar_graficas()
-            elif opcion == "3":
-                break
-            else:
-                print(" Opción inválida. Ingrese un número entre 1 y 3.")
-
     def ejecutar(self):
         try:
             self._mostrar_menu()
@@ -298,7 +269,7 @@ class c_sistema:
             print("1. Registrar PQRS")
             print("2. Consultar PQRS")
             print("3. Registrar cambio en PQRS")
-            print("4. Estadísticas y gráficas")
+            print("4. Estadísticas")
             print("5. Salir")
             opcion = input("\nSeleccione una opción (1-5): ").strip()
             if opcion == "1":
@@ -312,7 +283,7 @@ class c_sistema:
                 self.cambiar_estado_pqrs()
             elif opcion == "4":
                 try:
-                    self.menu_estadisticas()
+                    self.mostrar_estadisticas()
                 except (OSError, ValueError, KeyError) as error:
                     print(f" No fue posible calcular los reportes: {error}")
             elif opcion == "5":

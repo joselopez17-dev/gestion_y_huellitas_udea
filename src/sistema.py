@@ -1,373 +1,239 @@
-# Opciones y funcionamiento del sistema.
+# Menú principal e interacción con el usuario.
 
-import sys
+from .validaciones import (
+    TIPOS_DOCUMENTO, TIPOS_TELEFONO, TIPOS_SOLICITUD, CANALES,
+    TIPOS_MASCOTA, CAMPUS, validar_opcion, validar_nombre,
+    validar_documento, validar_telefono, validar_correo,
+    validar_direccion, validar_fecha, validar_asunto,
+    validar_descripcion
+)
+from .archivos import (
+    ARCHIVOS, preparar_archivos, guardar_pqrs, leer_registros,
+    obtener_todos, buscar_pqrs, actualizar_registro, guardar_radicado
+)
+from .reportes import calcular_estadisticas
 
-from .archivos import c_archivos
-from .reportes import c_reportes
-from .validaciones import c_validaciones
 
-class c_sistema:
-    def __init__(self, archivos, reportes):
-        self.archivos = archivos
-        self.reportes = reportes
+def pedir_opcion(mensaje, opciones):
+    while True:
+        valor = input(mensaje).strip()
+        opcion = validar_opcion(valor, opciones)
+        if opcion != "":
+            return opcion
+        print("Opción no válida. Intente nuevamente.")
 
-    @staticmethod
-    def _pedir_validado(mensaje, validador, error, transformar=None):
-        while True:
-            valor = input(mensaje).strip()
-            if validador(valor):
-                return transformar(valor) if transformar else valor
-            print(f" {error}")
 
-    @staticmethod
-    def _pedir_opcion(
-        mensaje, opciones, error="Seleccione una opción de la lista.", mostrar_opciones=False
-    ):
-        while True:
-            valor = input(mensaje).strip()
-            opcion = c_validaciones.obtener_opcion(valor, opciones)
-            if opcion is not None:
-                return opcion
-            print(f" {error}")
-            if mostrar_opciones:
-                print(" Opciones permitidas:")
-                for indice, opcion_valida in enumerate(opciones, start=1):
-                    print(f"   {indice}. {opcion_valida}")
+def pedir_nombre():
+    while True:
+        valor = input("Nombre completo: ").strip()
+        if validar_nombre(valor):
+            return valor
+        print("Escriba un nombre de 3 a 100 letras.")
 
-    def _capturar_datos_pqrs(self):
-        print("\n REGISTRO DE NUEVA PQRS")
-        print("-" * 48)
-        nombre = self._pedir_validado(
-            "Nombre completo: ", c_validaciones.validar_nombre,
-            "Use de 3 a 100 letras; se permiten tildes, espacios, apóstrofes y guiones.",
-        )
-        tipo_documento = self._pedir_validado(
-            "Tipo de documento (CC, TI, CE, PP, NIT): ",
-            c_validaciones.validar_tipo_documento, "Tipo de documento no válido.",
-            transformar=lambda valor: valor.upper(),
-        )
-        numero_documento = self._pedir_validado(
-            "Número de documento (3 a 15 dígitos): ",
-            c_validaciones.validar_numero_documento,
-            "Ingrese únicamente entre 3 y 15 dígitos.",
-        )
-        tipo_telefono = self._pedir_opcion(
-            "Tipo de teléfono (Celular, Fijo, Corporativo, Otro): ",
-            c_validaciones.TIPOS_TELEFONO,
-        )
-        telefono = self._pedir_validado(
-            "Teléfono de contacto (10 dígitos): ", c_validaciones.validar_telefono,
-            "Ingrese exactamente 10 dígitos numéricos.",
-        )
-        correo = self._pedir_validado(
-            "Correo electrónico: ", c_validaciones.validar_correo,
-            "Ingrese un correo válido, por ejemplo usuario@correo.com.",
-        )
-        while True:
-            direccion = input("Dirección (opcional, Enter para omitir): ").strip()
-            if c_validaciones.validar_direccion(direccion):
-                break
-            print(" La dirección debe tener entre 5 y 200 caracteres permitidos.")
-        tipo_solicitud = self._pedir_opcion(
-            "Tipo de solicitud (Petición, Queja, Reclamo, Sugerencia): ",
-            c_validaciones.TIPOS_SOLICITUD,
-        )
-        fecha_radicacion = self._pedir_validado(
-            "Fecha de radicación (AAAA-MM-DD): ",
-            c_validaciones.validar_fecha_radicacion,
-            "Use una fecha válida en formato AAAA-MM-DD que no sea futura.",
-        )
-        canal = self._pedir_opcion(
-            "Canal (Presencial, Correo electrónico, Página web, Teléfono, Redes sociales, Otro): ",
-            c_validaciones.CANALES_RECEPCION,
-        )
-        asunto = self._pedir_validado(
-            "Asunto (5 a 150 caracteres): ", c_validaciones.validar_asunto,
-            "El asunto debe tener entre 5 y 150 caracteres.",
-        )
-        descripcion = self._pedir_validado(
-            "Descripción detallada (20 a 2000 caracteres): ",
-            c_validaciones.validar_descripcion,
-            "La descripción debe tener entre 20 y 2000 caracteres.",
-        )
-        mascota = self._pedir_opcion(
-            "Tipo de mascota (Perro o Gato): ", c_validaciones.TIPOS_MASCOTA,
-        )
-        campus = self._pedir_opcion(
-            "Campus relacionado (escriba el nombre completo): ", c_validaciones.CAMPUS,
-            "El campus no se reconoció. También puede escribir un nombre corto como "
-            "'Ciudad Universitaria', 'Campus central' o 'Robledo'.",
-            mostrar_opciones=True,
-        )
-        return {
-            "nombre_completo": nombre, "tipo_documento": tipo_documento,
-            "numero_documento": numero_documento, "tipo_telefono": tipo_telefono,
-            "telefono_contacto": telefono, "correo_electronico": correo,
-            "direccion": direccion, "tipo_solicitud": tipo_solicitud,
-            "fecha_radicacion": fecha_radicacion, "canal_recepcion": canal,
-            "asunto_titulo": asunto, "descripcion_detallada": descripcion,
-            "tipo_mascota": mascota, "campus_relacionado": campus,
-        }
 
-    def registrar_pqrs(self):
-        try:
-            datos = self._capturar_datos_pqrs()
-            nuevo_id = self.archivos.guardar_pqrs(datos)
-            registro = self.archivos.buscar_pqrs(nuevo_id, datos["tipo_solicitud"])
-            if registro is None:
-                raise ValueError("El registro se guardó, pero no fue posible recuperarlo.")
-        except (OSError, ValueError) as error:
-            print(f"No fue posible guardar la PQRS: {error}")
-            return
-        try:
-            ruta = self.archivos.generar_radicado(registro)
-        except OSError as error:
-            print("\n La PQRS quedó registrada correctamente.")
-            print(f"Consecutivo asignado: {nuevo_id:06d}")
-            print(f"Fecha máxima de respuesta: {registro['fecha_maxima_respuesta']}")
-            print(f" No se pudo guardar el comprobante TXT: {error}")
-            return
-        print("\n PQRS registrada correctamente.")
-        print(f"Consecutivo asignado: {nuevo_id:06d}")
-        print(f"Fecha máxima de respuesta: {registro['fecha_maxima_respuesta']}")
-        print(f"Radicado guardado en: {ruta}")
-        print("\n" + self.archivos.construir_radicado(registro))
+def pedir_documento():
+    tipo = pedir_opcion("Tipo de documento (CC, TI, CE, PP, NIT): ", TIPOS_DOCUMENTO)
+    while True:
+        numero = input("Número de documento: ").strip()
+        if validar_documento(numero):
+            return tipo, numero
+        print("El documento debe tener entre 3 y 15 números.")
 
-    @staticmethod
-    def _mostrar_resumen_registros(registros):
-        if not registros:
-            print("No hay PQRS registradas.")
-            return
-        print("\nREGISTROS ENCONTRADOS")
-        print("-" * 96)
+
+def pedir_telefono():
+    tipo = pedir_opcion("Tipo de teléfono (Celular, Fijo, Corporativo, Otro): ", TIPOS_TELEFONO)
+    while True:
+        numero = input("Teléfono de 10 dígitos: ").strip()
+        if validar_telefono(numero):
+            return tipo, numero
+        print("El teléfono debe tener exactamente 10 números.")
+
+
+def pedir_correo():
+    while True:
+        correo = input("Correo electrónico: ").strip()
+        if validar_correo(correo):
+            return correo
+        print("Escriba un correo válido.")
+
+
+def pedir_direccion():
+    while True:
+        direccion = input("Dirección (opcional): ").strip()
+        if validar_direccion(direccion):
+            return direccion
+        print("La dirección debe tener entre 5 y 200 caracteres.")
+
+
+def pedir_fecha():
+    while True:
+        fecha = input("Fecha de radicación (AAAA-MM-DD): ").strip()
+        if validar_fecha(fecha):
+            return fecha
+        print("Escriba una fecha válida que no sea futura.")
+
+
+def pedir_asunto():
+    while True:
+        asunto = input("Asunto (5 a 150 caracteres): ").strip()
+        if validar_asunto(asunto):
+            return asunto
+        print("El asunto debe tener entre 5 y 150 caracteres.")
+
+
+def pedir_descripcion():
+    while True:
+        descripcion = input("Descripción (20 a 2000 caracteres): ").strip()
+        if validar_descripcion(descripcion):
+            return descripcion
+        print("La descripción debe tener entre 20 y 2000 caracteres.")
+
+
+def registrar_pqrs():
+    print("\nREGISTRO DE NUEVA PQRS")
+    datos = {}
+
+    datos["nombre_completo"] = pedir_nombre()
+    datos["tipo_documento"], datos["numero_documento"] = pedir_documento()
+    datos["tipo_telefono"], datos["telefono_contacto"] = pedir_telefono()
+    datos["correo_electronico"] = pedir_correo()
+    datos["direccion"] = pedir_direccion()
+    datos["tipo_solicitud"] = pedir_opcion("Tipo de solicitud (Petición, Queja, Reclamo, Sugerencia): ", TIPOS_SOLICITUD)
+    datos["fecha_radicacion"] = pedir_fecha()
+    datos["canal_recepcion"] = pedir_opcion("Canal (Presencial, Correo electrónico, Página web, Teléfono, Redes sociales, Otro): ", CANALES)
+    datos["asunto_titulo"] = pedir_asunto()
+    datos["descripcion_detallada"] = pedir_descripcion()
+    datos["tipo_mascota"] = pedir_opcion("Tipo de mascota (Perro o Gato): ", TIPOS_MASCOTA)
+    datos["campus_relacionado"] = pedir_opcion("Campus (escriba el nombre completo): ", CAMPUS)
+
+    identificador = guardar_pqrs(datos)
+    registro = buscar_pqrs(datos["tipo_solicitud"], identificador)
+    ruta = guardar_radicado(registro)
+
+    print("\nPQRS registrada correctamente.")
+    print("Consecutivo:", identificador)
+    print("Fecha máxima de respuesta:", registro["fecha_maxima_respuesta"])
+    print("Comprobante guardado en:", ruta)
+
+
+def mostrar_registros(registros):
+    if len(registros) == 0:
+        print("No hay registros.")
+    else:
+        print("\nLISTADO DE PQRS")
         for registro in registros:
             print(
-                f"ID {int(registro.get('id', 0)):06d} | "
-                f"{registro.get('tipo_solicitud', 'N/A'):<12} | "
-                f"{registro.get('estado_peticion', 'N/A'):<12} | "
-                f"{registro.get('fecha_radicacion', 'N/A')} | "
-                f"{registro.get('asunto_titulo', 'Sin asunto')}"
+                "ID:", registro["id"],
+                "| Tipo:", registro["tipo_solicitud"],
+                "| Estado:", registro["estado_peticion"],
+                "| Fecha:", registro["fecha_radicacion"],
+                "| Asunto:", registro["asunto_titulo"]
             )
 
-    def consultar_pqrs(self):
-        opciones = (*c_archivos.ARCHIVOS.keys(), "Todas")
-        tipo = self._pedir_opcion(
-            "\nTipo de PQRS (Petición, Queja, Reclamo, Sugerencia o Todas): ", opciones,
-        )
-        if tipo == "Todas":
-            registros = self.archivos.obtener_todos()
-            self._mostrar_resumen_registros(registros)
-            if not registros:
-                return
-            tipo = self._pedir_opcion(
-                "Tipo de la PQRS que desea abrir: ", c_archivos.ARCHIVOS.keys(),
-            )
-        else:
-            self._mostrar_resumen_registros(self.archivos.listar_por_tipo(tipo))
-        identificador = self._pedir_validado(
-            "Ingrese el consecutivo que desea consultar: ",
-            lambda valor: valor.isdigit() and int(valor) > 0,
-            "Ingrese un consecutivo entero positivo.", transformar=int,
-        )
-        registro = self.archivos.buscar_pqrs(identificador, tipo)
-        if registro is None:
-            print(" No se encontró una PQRS con ese tipo y consecutivo.")
-            return
-        try:
-            ruta = self.archivos.generar_radicado(registro)
-            print("\n" + self.archivos.construir_radicado(registro))
-            print(f"Comprobante disponible en: {ruta}")
-        except OSError as error:
-            print(f" No fue posible generar el radicado: {error}")
 
-    def cambiar_estado_pqrs(self):
-        tipo = self._pedir_opcion(
-            "\nTipo de PQRS (Petición, Queja, Reclamo, Sugerencia): ",
-            c_archivos.ARCHIVOS.keys(),
-        )
-        identificador = self._pedir_validado(
-            "Consecutivo de la PQRS: ",
-            lambda valor: valor.isdigit() and int(valor) > 0,
-            "Ingrese un consecutivo entero positivo.", transformar=int,
-        )
-        registro = self.archivos.buscar_pqrs(identificador, tipo)
-        if registro is None:
-            print(" No se encontró una PQRS con ese consecutivo.")
-            return
-        print(f"Estado actual: {registro.get('estado_peticion', 'Registrada')}")
-        nuevo_estado = self._pedir_opcion(
-            "Nuevo estado (En proceso o Solucionada): ", ("En proceso", "Solucionada"),
-        )
-        try:
-            actualizado = self.archivos.cambiar_estado(tipo, identificador, nuevo_estado)
-        except (OSError, ValueError) as error:
-            print(f" No se pudo cambiar el estado: {error}")
-            return
-        print(f" Estado actualizado a: {actualizado['estado_peticion']}")
-        if actualizado.get("fecha_respuesta"):
-            print(f"Fecha de respuesta registrada: {actualizado['fecha_respuesta']}")
-        try:
-            ruta = self.archivos.generar_radicado(actualizado)
-            print(f"Radicado actualizado: {ruta}")
-        except OSError as error:
-            print(f" El estado sí se actualizó, pero no se pudo actualizar el radicado: {error}")
+def consultar_pqrs():
+    tipo = pedir_opcion("Tipo de PQRS (Petición, Queja, Reclamo, Sugerencia, Todas): ",
+                        TIPOS_SOLICITUD + ["Todas"])
+    if tipo == "Todas":
+        registros = obtener_todos()
+    else:
+        registros = leer_registros(tipo)
 
-    def mostrar_estadisticas(self):
-        print("\n ESTADÍSTICAS DE GESTIÓN")
-        print("=" * 56)
-        promedio = self.reportes.calcular_promedio_dias_respuesta()
-        if promedio is None:
-            print("1. Promedio de días de respuesta: Sin datos de PQRS solucionadas.")
-        else:
-            print(f"1. Promedio de días de respuesta: {promedio} días")
-        print("   (Se calcula con PQRS solucionadas que tienen fecha de respuesta.)")
-        print("\n2. Cantidad por tipo de solicitud:")
-        for tipo, cantidad in self.reportes.cantidad_por_tipo_solicitud().items():
-            print(f"   - {tipo}: {cantidad}")
-        print("\n3. Cantidad por tipo de mascota:")
-        for mascota, cantidad in self.reportes.cantidad_por_tipo_mascota().items():
-            print(f"   - {mascota}: {cantidad}")
-        print("\n4. Distribución por estado:")
-        for estado, cantidad in self.reportes.cantidad_por_estado().items():
-            print(f"   - {estado}: {cantidad}")
-        antigua = self.reportes.pqrs_mas_antigua_activa()
-        print("\n5. PQRS activa más antigua:")
-        if antigua:
-            print(
-                f"   - {antigua.get('tipo_solicitud')} #{int(antigua.get('id', 0)):06d}, "
-                f"radicada el {antigua.get('fecha_radicacion')}: "
-                f"{antigua.get('asunto_titulo', 'Sin asunto')}"
-            )
-        else:
-            print("   - No hay PQRS activas.")
-        proximas = self.reportes.pqrs_proximas_a_vencer()
-        print("\n6. PQRS vencidas o próximas a vencer (5 días o menos):")
-        if proximas:
-            for registro in proximas:
-                restantes = registro["dias_restantes"]
-                detalle = "vencida" if restantes < 0 else (
-                    "vence hoy" if restantes == 0 else f"vence en {restantes} día(s)"
-                )
-                print(
-                    f"   - {registro.get('tipo_solicitud')} "
-                    f"#{int(registro.get('id', 0)):06d}: {detalle} "
-                    f"(límite {registro.get('fecha_maxima_respuesta')})"
-                )
-        else:
-            print("   - No hay PQRS vencidas ni próximas a vencer.")
+    mostrar_registros(registros)
+    if len(registros) == 0:
+        return
 
-    def mostrar_graficas(self):
-        print("\n GENERACIÓN DE GRÁFICAS")
-        print("=" * 56)
-        try:
-            rutas = self.reportes.generar_graficas()
-        except (OSError, RuntimeError, ValueError) as error:
-            print(f"No fue posible generar las gráficas: {error}")
-            return
-        print("Se generaron las siguientes imágenes PNG:")
-        for nombre, ruta in rutas.items():
-            print(f" - {nombre}: {ruta}")
-        print("\nPuede abrir las imágenes desde la carpeta 'reportes'.")
+    if tipo == "Todas":
+        tipo = pedir_opcion("Escriba el tipo de la solicitud que desea abrir: ", TIPOS_SOLICITUD)
 
-    def mostrar_estadisticas(self):
-        """Muestra los seis indicadores numéricos de seguimiento."""
-        print("\\n ESTADÍSTICAS DE GESTIÓN")
-        print("=" * 56)
-        promedio = self.reportes.calcular_promedio_dias_respuesta()
-        if promedio is None:
-            print("1. Promedio de días de respuesta: Sin datos de PQRS solucionadas.")
+    identificador = input("Consecutivo que desea consultar: ").strip()
+    if not identificador.isdigit():
+        print("El consecutivo debe ser numérico.")
+        return
+
+    registro = buscar_pqrs(tipo, identificador)
+    if registro is None:
+        print("No se encontró la solicitud.")
+    else:
+        ruta = guardar_radicado(registro)
+        print("Comprobante guardado en:", ruta)
+
+
+def cambiar_estado():
+    tipo = pedir_opcion("Tipo de PQRS: ", TIPOS_SOLICITUD)
+    identificador = input("Consecutivo: ").strip()
+    if not identificador.isdigit():
+        print("El consecutivo debe ser numérico.")
+        return
+
+    registro = buscar_pqrs(tipo, identificador)
+    if registro is None:
+        print("No se encontró la solicitud.")
+        return
+
+    print("Estado actual:", registro["estado_peticion"])
+    nuevo_estado = pedir_opcion("Nuevo estado (En proceso o Solucionada): ",
+                                ["En proceso", "Solucionada"])
+    actualizado = actualizar_registro(tipo, identificador, nuevo_estado)
+    if actualizado:
+        print("Estado actualizado correctamente.")
+    else:
+        print("Ese cambio de estado no está permitido.")
+
+
+def mostrar_estadisticas():
+    datos = calcular_estadisticas()
+    print("\nESTADÍSTICAS")
+    print("Promedio de días de respuesta:", datos["promedio"])
+    print("\nCantidad por tipo:")
+    for tipo in datos["tipos"]:
+        print(tipo, ":", datos["tipos"][tipo])
+    print("\nCantidad por mascota:")
+    for mascota in datos["mascotas"]:
+        print(mascota, ":", datos["mascotas"][mascota])
+    print("\nCantidad por estado:")
+    for estado in datos["estados"]:
+        print(estado, ":", datos["estados"][estado])
+
+    antigua = datos["antigua"]
+    if antigua is None:
+        print("\nNo hay PQRS activas.")
+    else:
+        print("\nPQRS activa más antigua:", antigua["tipo_solicitud"],
+              antigua["id"], antigua["fecha_radicacion"])
+
+    print("\nPQRS vencidas o próximas a vencer:")
+    if len(datos["proximas"]) == 0:
+        print("No hay PQRS próximas a vencer.")
+    else:
+        for registro, dias in datos["proximas"]:
+            print(registro["tipo_solicitud"], registro["id"],
+                  "- días restantes:", dias)
+
+
+def mostrar_menu():
+    preparar_archivos()
+    while True:
+        print("\n==============================")
+        print("GESTIÓN Y HUELLITAS UDEA")
+        print("==============================")
+        print("1. Registrar PQRS")
+        print("2. Consultar PQRS")
+        print("3. Cambiar estado de PQRS")
+        print("4. Ver estadísticas")
+        print("5. Salir")
+
+        opcion = input("Seleccione una opción: ").strip()
+        if opcion == "1":
+            registrar_pqrs()
+        elif opcion == "2":
+            consultar_pqrs()
+        elif opcion == "3":
+            cambiar_estado()
+        elif opcion == "4":
+            mostrar_estadisticas()
+        elif opcion == "5":
+            print("Gracias por utilizar el sistema.")
+            break
         else:
-            print(f"1. Promedio de días de respuesta: {promedio} días")
-        print("   (Se calcula con PQRS solucionadas que tienen fecha de respuesta.)")
-        print("\\n2. Cantidad por tipo de solicitud:")
-        for tipo, cantidad in self.reportes.cantidad_por_tipo_solicitud().items():
-            print(f"   - {tipo}: {cantidad}")
-        print("\\n3. Cantidad por tipo de mascota:")
-        for mascota, cantidad in self.reportes.cantidad_por_tipo_mascota().items():
-            print(f"   - {mascota}: {cantidad}")
-        print("\\n4. Distribución por estado:")
-        for estado, cantidad in self.reportes.cantidad_por_estado().items():
-            print(f"   - {estado}: {cantidad}")
-        antigua = self.reportes.pqrs_mas_antigua_activa()
-        print("\\n5. PQRS activa más antigua:")
-        if antigua:
-            print(
-                f"   - {antigua.get('tipo_solicitud')} #{int(antigua.get('id', 0)):06d}, "
-                f"radicada el {antigua.get('fecha_radicacion')}: "
-                f"{antigua.get('asunto_titulo', 'Sin asunto')}"
-            )
-        else:
-            print("   - No hay PQRS activas.")
-        proximas = self.reportes.pqrs_proximas_a_vencer()
-        print("\\n6. PQRS vencidas o próximas a vencer (5 días o menos):")
-        if proximas:
-            for registro in proximas:
-                restantes = registro["dias_restantes"]
-                detalle = "vencida" if restantes < 0 else (
-                    "vence hoy" if restantes == 0 else f"vence en {restantes} día(s)"
-                )
-                print(
-                    f"   - {registro.get('tipo_solicitud')} "
-                    f"#{int(registro.get('id', 0)):06d}: {detalle} "
-                    f"(límite {registro.get('fecha_maxima_respuesta')})"
-                )
-        else:
-            print("   - No hay PQRS vencidas ni próximas a vencer.")
-
-    def menu_estadisticas(self):
-        while True:
-            print("\n ESTADÍSTICAS Y VISUALIZACIONES")
-            print("1. Consultar estadísticas numéricas")
-            print("2. Generar gráficas")
-            print("3. Volver al menú principal")
-            opcion = input("\nSeleccione una opción (1-3): ").strip()
-            if opcion == "1":
-                self.mostrar_estadisticas()
-            elif opcion == "2":
-                self.mostrar_graficas()
-            elif opcion == "3":
-                break
-            else:
-                print(" Opción inválida. Ingrese un número entre 1 y 3.")
-
-    def ejecutar(self):
-        if hasattr(sys.stdout, "reconfigure"):
-            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        if hasattr(sys.stderr, "reconfigure"):
-            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-        try:
-            self._mostrar_menu()
-        except KeyboardInterrupt:
-            print("\nEjecución interrumpida por el usuario.")
-
-    def _mostrar_menu(self):
-        while True:
-            print("\n" + "=" * 56)
-            print("GESTIÓN Y HUELLITAS UDEA".center(56))
-            print("Sistema de gestión de PQRS".center(56))
-            print("=" * 56)
-            print("1. Registrar PQRS")
-            print("2. Consultar PQRS")
-            print("3. Registrar cambio en PQRS")
-            print("4. Estadísticas y gráficas")
-            print("5. Salir")
-            opcion = input("\nSeleccione una opción (1-5): ").strip()
-            if opcion == "1":
-                self.registrar_pqrs()
-            elif opcion == "2":
-                try:
-                    self.consultar_pqrs()
-                except (OSError, ValueError, KeyError) as error:
-                    print(f" No fue posible consultar los registros: {error}")
-            elif opcion == "3":
-                self.cambiar_estado_pqrs()
-            elif opcion == "4":
-                try:
-                    self.menu_estadisticas()
-                except (OSError, ValueError, KeyError) as error:
-                    print(f" No fue posible calcular los reportes: {error}")
-            elif opcion == "5":
-                print("\nGracias por utilizar Gestión y Huellitas UdeA.")
-                break
-            else:
-                print(" Opción inválida. Ingrese un número entre 1 y 5.")
+            print("Opción no válida.")

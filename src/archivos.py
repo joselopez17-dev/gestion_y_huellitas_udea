@@ -71,11 +71,11 @@ def guardar_pqrs(datos):
 
     valores = []
     for campo in CAMPOS:
-        valor = str(registro[campo]).replace("|", "/").replace("\\n", " ")
+        valor = str(registro[campo]).replace("|", "/").replace("\n", " ")
         valores.append(valor)
 
     archivo = open(ARCHIVOS[datos["tipo_solicitud"]], "a", encoding="utf-8")
-    archivo.write("|".join(valores) + "\\n")
+    archivo.write("|".join(valores) + "\n")
     archivo.close()
     return nuevo_id
 
@@ -106,7 +106,7 @@ def actualizar_registro(tipo, identificador, nuevo_estado):
             valores = []
             for campo in CAMPOS:
                 valores.append(str(registro[campo]).replace("|", "/"))
-            archivo.write("|".join(valores) + "\\n")
+            archivo.write("|".join(valores) + "\n")
         archivo.close()
     return encontrado
 
@@ -143,7 +143,7 @@ def construir_radicado(registro):
 
     contenido = ""
     for linea in lineas:
-        contenido += "|" + linea[:118].ljust(118) + "|\\n"
+        contenido += "|" + linea[:118].ljust(118) + "|\n"
     return contenido
 
 

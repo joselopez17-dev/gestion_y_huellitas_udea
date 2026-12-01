@@ -20,12 +20,10 @@ Proyecto académico del curso Algoritmia y Programación, Universidad de Antioqu
 
 ## ¿Qué hace el programa?
 
-El sistema permite:
-
 1. Registrar una PQRS y guardar los datos ingresados.
 2. Consultar solicitudes por tipo o consultar todas.
 3. Cambiar el estado siguiendo el orden Registrada → En proceso → Solucionada.
-4. Consultar seis estadísticas numéricas.
+4. Consultar seis estadísticas numéricas y exportarlas a un archivo de texto.
 5. Salir del programa.
 
 Cada tipo de solicitud guarda sus registros en un archivo de texto independiente dentro de `data/`. El sistema asigna consecutivos por tipo y genera un comprobante TXT.
@@ -35,10 +33,10 @@ Cada tipo de solicitud guarda sus registros en un archivo de texto independiente
 - `src/main.py`: inicia el programa.
 - `src/sistema.py`: muestra el menú, pide los datos y presenta resultados.
 - `src/validaciones.py`: contiene funciones para validar los datos.
-- `src/archivos.py`: guarda, consulta y actualiza archivos de texto.
-- `src/reportes.py`: calcula las estadísticas.
+- `src/archivos.py`: guarda, consulta y actualiza archivos de texto, arma el comprobante y exporta las estadísticas.
+- `src/reportes.py`: calcula las estadísticas y las convierte en texto.
 
-El código principal utiliza funciones, variables, condicionales, ciclos, listas, diccionarios y archivos de texto. Se retiraron las clases, los objetos y las gráficas para mantener una implementación más sencilla y cercana a los temas básicos del curso.
+El código principal utiliza funciones, variables, condicionales, ciclos, listas, diccionarios y archivos de texto. Por indicación del docente, el código usa únicamente los temas vistos en clase (sin clases, objetos, comprensión de listas ni gráficas) y se ejecuta desde la consola.
 
 ## Ejecutar el programa
 
@@ -65,7 +63,7 @@ La primera ejecución crea la carpeta `data/` y los archivos:
 - `Reclamo.txt`
 - `Sugerencia.txt`
 
-Los comprobantes se guardan en `data/radicados/`. Los archivos generados están excluidos del repositorio para evitar publicar datos personales. Utilice únicamente datos ficticios en pruebas y capturas.
+Los comprobantes se guardan en `data/radicados/` y las estadísticas exportadas en `data/estadisticas.txt`. Los archivos generados están excluidos del repositorio para evitar publicar datos personales. Utilice únicamente datos ficticios en pruebas y capturas.
 
 ## Documentación
 

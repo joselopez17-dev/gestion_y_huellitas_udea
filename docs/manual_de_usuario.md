@@ -26,7 +26,7 @@ python -m unittest discover -s tests -v
 
 1. Registrar PQRS.
 2. Consultar PQRS.
-3. Cambiar estado de PQRS.
+3. Registrar Cambio en PQRS.
 4. Ver estadísticas.
 5. Salir.
 
@@ -38,11 +38,11 @@ El programa solicita nombre, documento, teléfono, correo, dirección, tipo de s
 
 Si un dato no cumple una regla básica, el programa vuelve a solicitarlo.
 
-Al guardar, el programa asigna un consecutivo, establece el estado como Registrada y calcula la fecha máxima de respuesta sumando 30 días a la fecha de radicación.
+Al guardar, el programa asigna un consecutivo, establece el estado como Registrada, calcula la fecha máxima de respuesta sumando 30 días a la fecha de radicación y muestra en pantalla el comprobante (radicado), que también se guarda en un archivo.
 
 ## 5. Consultar PQRS
 
-Seleccione la opción 2. Puede consultar un tipo de solicitud o elegir Todas para ver el listado general. Para abrir un comprobante, escriba el tipo y el consecutivo.
+Seleccione la opción 2. Puede consultar un tipo de solicitud o elegir Todas para ver el listado general. Para ver un radicado, escriba el consecutivo (si eligió Todas, primero el tipo): el programa lo muestra en pantalla con el estado actual y lo guarda en un archivo.
 
 ## 6. Cambiar el estado
 
@@ -63,13 +63,15 @@ Seleccione la opción 4. El programa muestra:
 5. PQRS activa más antigua.
 6. PQRS vencidas o próximas a vencer en cinco días o menos.
 
-Si todavía no hay solicitudes solucionadas, el promedio aparece como Sin datos.
+Si todavía no hay solicitudes solucionadas, el promedio aparece como Sin datos. Si varias PQRS activas comparten la fecha más antigua, se muestran todas.
+
+Además de mostrarlas en pantalla, el programa guarda las estadísticas en `data/estadisticas.txt`.
 
 ## 8. Archivos de texto y comprobantes
 
 Los registros se guardan en cuatro archivos dentro de `data/`: Peticion.txt, Queja.txt, Reclamo.txt y Sugerencia.txt.
 
-Los comprobantes se guardan en `data/radicados/`. Cada línea del comprobante tiene 120 caracteres y no incluye la descripción detallada.
+Los comprobantes se guardan en `data/radicados/`. Cada línea del comprobante tiene 120 caracteres, está dentro de un marco con secciones (radicado, solicitante, clasificación y resumen), muestra el teléfono con su tipo, escribe N/A si no hay dirección y no incluye la descripción detallada.
 
 El archivo utiliza el símbolo `|` para separar los datos. Si el usuario escribe ese símbolo, el programa lo reemplaza por una barra diagonal para no dañar el registro.
 

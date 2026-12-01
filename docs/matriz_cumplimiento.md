@@ -30,8 +30,8 @@ Esta matriz distingue los entregables del proyecto de las características de la
 | Fecha máxima de respuesta de 30 días | src/archivos.py |
 | Consulta por tipo y consulta general | src/sistema.py y src/archivos.py |
 | Cambio de estado | src/archivos.py |
-| Comprobante TXT | src/archivos.py |
-| Seis estadísticas numéricas | src/reportes.py |
+| Comprobante TXT de 120 caracteres, mostrado en pantalla al registrar y consultar | src/archivos.py y src/sistema.py |
+| Seis estadísticas numéricas, mostradas y exportadas a `data/estadisticas.txt` | src/reportes.py y src/archivos.py |
 
 ## 3. Criterios de programación
 
@@ -42,9 +42,9 @@ Esta matriz distingue los entregables del proyecto de las características de la
 | Ciclos | Implementado |
 | Listas y diccionarios | Implementado |
 | Lectura y escritura de archivos de texto | Implementado |
-| Clases y objetos | Retirados para simplificar; si la guía los exige, este criterio no se cumple en esta versión |
-| Comprensión de listas | Retirada; si la guía la exige, este criterio no se cumple en esta versión |
-| Gráficas | Retiradas para simplificar; si la guía las exige, este criterio no se cumple en esta versión |
+| Clases y objetos | No se usan, por indicación del docente de limitarse a lo visto en clase |
+| Comprensión de listas | No se usa, por la misma indicación del docente |
+| Gráficas | No se usan; el programa trabaja solo en consola |
 
 ## 4. Pruebas
 
@@ -56,6 +56,6 @@ python -m unittest discover -s tests -v
 
 El flujo de GitHub Actions se ejecuta automáticamente al subir cambios a desarrollo y prueba en Ubuntu y Windows con Python 3.12. El resultado de esa ejecución debe revisarse antes de declarar la versión lista.
 
-## 5. Advertencia académica
+## 5. Nota académica
 
-La versión se simplificó para que el código pueda explicarse con funciones, condicionales, ciclos, listas, diccionarios y archivos de texto. Sin embargo, la documentación anterior de la rúbrica indicaba clases, objetos, comprensión de listas y gráficas. Si esos elementos siguen siendo obligatorios, esta simplificación puede afectar la calificación. La decisión de mantener esta versión debe contrastarse con la indicación más reciente del docente.
+El docente indicó que el programa debe ser sencillo, usar solo los temas vistos en clase y ejecutarse desde la consola. Por eso el código se explica con funciones, condicionales, ciclos, listas, diccionarios y archivos de texto. Cualquier integrante debe poder explicar cualquier parte del código en la sustentación.

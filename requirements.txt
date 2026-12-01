@@ -1,1 +1,1 @@
-matplotlib>=3.8,<4
+# No se requieren librerías externas. El programa utiliza Python estándar.\n

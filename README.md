@@ -34,19 +34,18 @@ El programa utiliza cuatro archivos planos independientes, genera comprobantes T
 - Cambio de estado con el flujo Registrada → En proceso → Solucionada.
 - Generación de radicados TXT con marco de 120 caracteres por línea.
 - Promedio de días de respuesta y cinco estadísticas complementarias.
-- Cuatro gráficas PNG: PQRS por tipo, estado, mes y campus.
 
 ## Pruebas y verificación
 
 ### Pruebas automatizadas
 
-- **Copia de trabajo local (Windows):** 26/26 pruebas aprobadas mediante `python -m unittest discover -s tests -v`.
+- **Copia de trabajo local (Windows):** 26/26 pruebas aprobadas en una versión anterior mediante `python -m unittest discover -s tests -v`. La suite debe repetirse después de retirar las gráficas y simplificar el menú.
 - **Integración continua histórica en GitHub Actions:** 24/24 pruebas aprobadas en Ubuntu y Windows, Python 3.12, sobre el commit `661178d0d8a7a0c1529ff4223c2328fe3838f621`.
 - La ejecución local de 26 pruebas corresponde a la versión de trabajo después de los últimos ajustes. No debe confundirse con el resultado histórico de CI, que todavía debe repetirse después de integrar los cambios.
 
 ### Pruebas manuales realizadas
 
-En una sesión local de Windows se verificaron el registro de peticiones, la asignación consecutiva de identificadores, la consulta general, las transiciones de estado, las seis estadísticas, la generación de las cuatro gráficas, la creación de los cuatro archivos de datos y la generación de comprobantes. También se generó un nuevo comprobante que mostró el estado inicial `Registrada`.
+En una sesión local de Windows se verificaron el registro de peticiones, la asignación consecutiva de identificadores, la consulta general, las transiciones de estado, las seis estadísticas, la creación de los cuatro archivos de datos y la generación de comprobantes. También se generó un nuevo comprobante que mostró el estado inicial `Registrada`.
 
 El detalle, alcance y las verificaciones que siguen pendientes están en [Pruebas de aceptación](docs/pruebas_aceptacion.md). La aceptación manual completa del equipo aún no se declara finalizada.
 
@@ -71,7 +70,6 @@ gestion_y_huellitas_udea/
 ├── docs/      # Documentación, actas y manual
 ├── images/    # Logo y recursos gráficos
 ├── data/      # Archivos planos generados localmente
-├── reportes/  # Gráficas PNG generadas al solicitarlas
 ├── README.md
 └── LICENSE
 ```
@@ -81,7 +79,6 @@ gestion_y_huellitas_udea/
 Desde la carpeta raíz del repositorio:
 
 ```bash
-python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m src.main
 ```

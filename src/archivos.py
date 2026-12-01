@@ -1,240 +1,158 @@
-# Manejo de los archivos de PQRS.
+# Funciones para guardar, consultar y actualizar archivos de texto.
 
-import json
 import os
-import textwrap
 from datetime import date, datetime, timedelta
-from pathlib import Path
 
-from .validaciones import c_validaciones
 
-class c_archivos:
+ARCHIVOS = {
+    "Petición": "data/Peticion.txt",
+    "Queja": "data/Queja.txt",
+    "Reclamo": "data/Reclamo.txt",
+    "Sugerencia": "data/Sugerencia.txt"
+}
 
-    ARCHIVOS = {
-        "Petición": "Peticion.txt",
-        "Queja": "Queja.txt",
-        "Reclamo": "Reclamo.txt",
-        "Sugerencia": "Sugerencia.txt",
-    }
-    TRANSICIONES = {
-        "Registrada": "En proceso",
-        "En proceso": "Solucionada",
-    }
-    ANCHO_RADICADO = 120
+CAMPOS = [
+    "id", "nombre_completo", "tipo_documento", "numero_documento",
+    "tipo_telefono", "telefono_contacto", "correo_electronico", "direccion",
+    "tipo_solicitud", "fecha_radicacion", "fecha_maxima_respuesta",
+    "canal_recepcion", "asunto_titulo", "descripcion_detallada",
+    "tipo_mascota", "campus_relacionado", "estado_peticion",
+    "estado_inicial", "fecha_respuesta", "fecha_registro_sistema"
+]
 
-    def __init__(self, carpeta_datos=None):
-        raiz = Path(__file__).resolve().parent.parent
-        self.carpeta_datos = Path(carpeta_datos) if carpeta_datos else raiz / "data"
-        self.carpeta_radicados = self.carpeta_datos / "radicados"
 
-    def _tipo_oficial(self, tipo):
-        opcion = c_validaciones.obtener_opcion(tipo, self.ARCHIVOS.keys())
-        if opcion is None:
-            raise ValueError("Tipo de solicitud no válido.")
-        return opcion
+def preparar_archivos():
+    if not os.path.exists("data"):
+        os.makedirs("data")
+    for tipo in ARCHIVOS:
+        archivo = open(ARCHIVOS[tipo], "a", encoding="utf-8")
+        archivo.close()
 
-    def _ruta_archivo(self, tipo):
-        tipo = self._tipo_oficial(tipo)
-        self.carpeta_datos.mkdir(parents=True, exist_ok=True)
-        ruta = self.carpeta_datos / self.ARCHIVOS[tipo]
-        ruta.touch(exist_ok=True)
-        return ruta
 
-    def _leer_archivo(self, tipo):
-        ruta = self._ruta_archivo(tipo)
-        registros = []
-        with ruta.open("r", encoding="utf-8") as archivo:
-            for numero_linea, linea in enumerate(archivo, start=1):
-                if not linea.strip():
-                    continue
-                try:
-                    registro = json.loads(linea)
-                except json.JSONDecodeError as error:
-                    raise ValueError(
-                        f"Registro inválido en {ruta.name}, línea {numero_linea}: {error.msg}"
-                    ) from error
-                if not isinstance(registro, dict):
-                    raise ValueError(f"El registro de {ruta.name}, línea {numero_linea}, no es un objeto.")
-                registros.append(registro)
-        return registros
+def leer_registros(tipo):
+    preparar_archivos()
+    registros = []
+    archivo = open(ARCHIVOS[tipo], "r", encoding="utf-8")
+    for linea in archivo:
+        datos = linea.strip().split("|")
+        if len(datos) == len(CAMPOS):
+            registro = {}
+            for i in range(len(CAMPOS)):
+                registro[CAMPOS[i]] = datos[i]
+            registros.append(registro)
+    archivo.close()
+    return registros
 
-    def _guardar_archivo(self, tipo, registros):
-        ruta = self._ruta_archivo(tipo)
-        temporal = ruta.with_name(ruta.name + ".tmp")
-        with temporal.open("w", encoding="utf-8", newline="\n") as archivo:
-            for registro in registros:
-                archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
-        os.replace(temporal, ruta)
 
-    def listar_por_tipo(self, tipo):
-        return sorted(self._leer_archivo(tipo), key=lambda registro: int(registro.get("id", 0)))
+def obtener_todos():
+    registros = []
+    for tipo in ARCHIVOS:
+        lista = leer_registros(tipo)
+        for registro in lista:
+            registros.append(registro)
+    return registros
 
-    def obtener_todos(self):
-        registros = [
-            registro
-            for tipo in self.ARCHIVOS
-            for registro in self._leer_archivo(tipo)
-        ]
-        return sorted(
-            registros,
-            key=lambda registro: (
-                registro.get("fecha_radicacion", ""),
-                registro.get("tipo_solicitud", ""),
-                int(registro.get("id", 0)),
-            ),
-        )
 
-    def guardar_pqrs(self, datos):
-        registro = dict(datos)
-        tipo = self._tipo_oficial(registro.get("tipo_solicitud", ""))
-        fecha_texto = str(registro.get("fecha_radicacion", "")).strip()
-        try:
-            fecha_rad = date.fromisoformat(fecha_texto)
-        except ValueError as error:
-            raise ValueError("La fecha de radicación debe tener formato AAAA-MM-DD.") from error
-        if fecha_rad > date.today():
-            raise ValueError("La fecha de radicación no puede ser futura.")
+def guardar_pqrs(datos):
+    registros = leer_registros(datos["tipo_solicitud"])
+    nuevo_id = len(registros) + 1
+    fecha = date.fromisoformat(datos["fecha_radicacion"])
+    fecha_limite = fecha + timedelta(days=30)
 
-        existentes = self._leer_archivo(tipo)
-        nuevo_id = max((int(item.get("id", 0)) for item in existentes), default=0) + 1
-        registro["id"] = nuevo_id
-        registro["tipo_solicitud"] = tipo
-        registro["fecha_radicacion"] = fecha_rad.isoformat()
-        registro["fecha_maxima_respuesta"] = (fecha_rad + timedelta(days=30)).isoformat()
-        registro["estado_peticion"] = "Registrada"
-        # Se conserva el estado inicial para que el comprobante no cambie
-        # cuando la PQRS avance por las etapas de gestión.
-        registro["estado_inicial"] = "Registrada"
-        registro["fecha_respuesta"] = None
-        registro.setdefault("fecha_registro_sistema", datetime.now().isoformat(timespec="seconds"))
-        existentes.append(registro)
-        self._guardar_archivo(tipo, existentes)
-        return nuevo_id
+    registro = {}
+    for campo in CAMPOS:
+        registro[campo] = datos.get(campo, "")
+    registro["id"] = str(nuevo_id)
+    registro["fecha_maxima_respuesta"] = fecha_limite.isoformat()
+    registro["estado_peticion"] = "Registrada"
+    registro["estado_inicial"] = "Registrada"
+    registro["fecha_respuesta"] = ""
+    registro["fecha_registro_sistema"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    def buscar_pqrs(self, identificador, tipo=None):
-        try:
-            identificador = int(identificador)
-        except (TypeError, ValueError):
-            return None
+    valores = []
+    for campo in CAMPOS:
+        valor = str(registro[campo]).replace("|", "/").replace("\\n", " ")
+        valores.append(valor)
 
-        tipos = [self._tipo_oficial(tipo)] if tipo else list(self.ARCHIVOS)
-        for tipo_actual in tipos:
-            encontrado = next(
-                (registro for registro in self._leer_archivo(tipo_actual)
-                 if int(registro.get("id", -1)) == identificador),
-                None,
-            )
-            if encontrado is not None:
-                return encontrado
-        return None
+    archivo = open(ARCHIVOS[datos["tipo_solicitud"]], "a", encoding="utf-8")
+    archivo.write("|".join(valores) + "\\n")
+    archivo.close()
+    return nuevo_id
 
-    def cambiar_estado(self, tipo, identificador, nuevo_estado):
-        tipo = self._tipo_oficial(tipo)
-        estado_oficial = c_validaciones.obtener_opcion(
-            nuevo_estado, c_validaciones.ESTADOS
-        )
-        if estado_oficial is None:
-            raise ValueError("El estado indicado no es válido.")
 
-        registros = self._leer_archivo(tipo)
-        registro = next(
-            (item for item in registros if int(item.get("id", -1)) == int(identificador)),
-            None,
-        )
-        if registro is None:
-            raise ValueError("No se encontró una PQRS con ese consecutivo y tipo.")
+def buscar_pqrs(tipo, identificador):
+    registros = leer_registros(tipo)
+    for registro in registros:
+        if registro["id"] == str(identificador):
+            return registro
+    return None
 
-        estado_actual = c_validaciones.obtener_opcion(
-            registro.get("estado_peticion", "Registrada"), c_validaciones.ESTADOS
-        ) or "Registrada"
-        estado_siguiente = self.TRANSICIONES.get(estado_actual)
-        if estado_siguiente != estado_oficial:
-            raise ValueError(
-                f"Transición no permitida: {estado_actual} solo puede cambiar a "
-                f"{estado_siguiente or 'ningún otro estado'}."
-            )
 
-        registro["estado_peticion"] = estado_oficial
-        if estado_oficial == "Solucionada":
-            registro["fecha_respuesta"] = date.today().isoformat()
-        self._guardar_archivo(tipo, registros)
-        return registro
+def actualizar_registro(tipo, identificador, nuevo_estado):
+    registros = leer_registros(tipo)
+    encontrado = False
+    for registro in registros:
+        if registro["id"] == str(identificador):
+            if registro["estado_peticion"] == "Registrada" and nuevo_estado == "En proceso":
+                registro["estado_peticion"] = nuevo_estado
+                encontrado = True
+            elif registro["estado_peticion"] == "En proceso" and nuevo_estado == "Solucionada":
+                registro["estado_peticion"] = nuevo_estado
+                registro["fecha_respuesta"] = date.today().isoformat()
+                encontrado = True
+    if encontrado:
+        archivo = open(ARCHIVOS[tipo], "w", encoding="utf-8")
+        for registro in registros:
+            valores = []
+            for campo in CAMPOS:
+                valores.append(str(registro[campo]).replace("|", "/"))
+            archivo.write("|".join(valores) + "\\n")
+        archivo.close()
+    return encontrado
 
-    @classmethod
-    def _linea_centrada(cls, texto=""):
-        interior = str(texto)[: cls.ANCHO_RADICADO - 2].center(cls.ANCHO_RADICADO - 2)
-        return "|" + interior + "|"
 
-    @classmethod
-    def _lineas_campo(cls, etiqueta, valor):
-        texto = f"{etiqueta}: {valor if valor not in (None, '') else 'N/A'}"
-        fragmentos = textwrap.wrap(
-            texto,
-            width=116,
-            break_long_words=True,
-            break_on_hyphens=False,
-        ) or [""]
-        return ["| " + fragmento.ljust(116) + " |" for fragmento in fragmentos]
+def construir_radicado(registro):
+    lineas = []
+    lineas.append("GESTIÓN Y HUELLITAS UDEA".center(118))
+    lineas.append("COMPROBANTE DE RADICACIÓN DE PQRS".center(118))
+    lineas.append("-" * 118)
+    campos = [
+        ("Consecutivo", registro["id"]),
+        ("Tipo de solicitud", registro["tipo_solicitud"]),
+        ("Fecha de radicación", registro["fecha_radicacion"]),
+        ("Fecha de registro", registro["fecha_registro_sistema"]),
+        ("Fecha máxima de respuesta", registro["fecha_maxima_respuesta"]),
+        ("Estado", registro["estado_inicial"]),
+        ("Nombre", registro["nombre_completo"]),
+        ("Documento", registro["tipo_documento"] + " " + registro["numero_documento"]),
+        ("Teléfono", registro["telefono_contacto"]),
+        ("Correo", registro["correo_electronico"]),
+        ("Dirección", registro["direccion"] or "N/A"),
+        ("Canal", registro["canal_recepcion"]),
+        ("Mascota", registro["tipo_mascota"]),
+        ("Campus", registro["campus_relacionado"]),
+        ("Asunto", registro["asunto_titulo"])
+    ]
+    for etiqueta, valor in campos:
+        texto = etiqueta + ": " + str(valor)
+        while len(texto) > 116:
+            lineas.append(texto[:116])
+            texto = texto[116:]
+        lineas.append(texto)
+    lineas.append("-" * 118)
 
-    @classmethod
-    def construir_radicado(cls, registro):
-        borde = "+" + "-" * (cls.ANCHO_RADICADO - 2) + "+"
-        lineas = [
-            borde,
-            cls._linea_centrada("GESTIÓN Y HUELLITAS UDEA"),
-            cls._linea_centrada("COMPROBANTE DE RADICACIÓN DE PQRS"),
-            borde,
-            cls._linea_centrada("DATOS DEL RADICADO"),
-        ]
+    contenido = ""
+    for linea in lineas:
+        contenido += "|" + linea[:118].ljust(118) + "|\\n"
+    return contenido
 
-        campos_radicado = [
-            ("Consecutivo", f"#{int(registro.get('id', 0)):06d}"),
-            ("Tipo de solicitud", registro.get("tipo_solicitud")),
-            ("Fecha de radicación", registro.get("fecha_radicacion")),
-            ("Fecha/hora de registro en sistema", registro.get("fecha_registro_sistema")),
-            ("Fecha máxima de respuesta", registro.get("fecha_maxima_respuesta")),
-            # Compatibilidad: los registros anteriores sin estado_inicial
-            # también conservan el estado inicial solicitado por la rúbrica.
-            ("Estado", registro.get("estado_inicial", "Registrada")),
-        ]
-        for etiqueta, valor in campos_radicado:
-            lineas.extend(cls._lineas_campo(etiqueta, valor))
 
-        lineas.extend([borde, cls._linea_centrada("DATOS DEL SOLICITANTE")])
-        campos_solicitante = [
-            ("Nombre completo", registro.get("nombre_completo")),
-            ("Documento", f"{registro.get('tipo_documento', '')} {registro.get('numero_documento', '')}".strip()),
-            ("Teléfono", f"{registro.get('telefono_contacto', '')} ({registro.get('tipo_telefono', '')})".strip()),
-            ("Correo electrónico", registro.get("correo_electronico")),
-            ("Dirección", registro.get("direccion") or "N/A"),
-        ]
-        for etiqueta, valor in campos_solicitante:
-            lineas.extend(cls._lineas_campo(etiqueta, valor))
-
-        lineas.extend([borde, cls._linea_centrada("CLASIFICACIÓN DE LA SOLICITUD")])
-        campos_clasificacion = [
-            ("Canal de recepción", registro.get("canal_recepcion")),
-            ("Tipo de mascota", registro.get("tipo_mascota")),
-            ("Campus relacionado", registro.get("campus_relacionado")),
-            ("Asunto", registro.get("asunto_titulo")),
-        ]
-        for etiqueta, valor in campos_clasificacion:
-            lineas.extend(cls._lineas_campo(etiqueta, valor))
-
-        lineas.extend([
-            borde,
-            cls._linea_centrada("Conserve este comprobante para consultar el estado de su solicitud."),
-            borde,
-        ])
-        if any(len(linea) != cls.ANCHO_RADICADO for linea in lineas):
-            raise AssertionError("El radicado contiene una línea con ancho diferente de 120.")
-        return "\n".join(lineas) + "\n"
-
-    def generar_radicado(self, registro):
-        self.carpeta_radicados.mkdir(parents=True, exist_ok=True)
-        tipo = self._tipo_oficial(registro.get("tipo_solicitud", ""))
-        nombre = f"{self.ARCHIVOS[tipo][:-4]}_{int(registro.get('id', 0)):06d}.txt"
-        ruta = self.carpeta_radicados / nombre
-        contenido = self.construir_radicado(registro)
-        ruta.write_text(contenido, encoding="utf-8")
-        return ruta
+def guardar_radicado(registro):
+    if not os.path.exists("data/radicados"):
+        os.makedirs("data/radicados")
+    nombre = ARCHIVOS[registro["tipo_solicitud"]].split("/")[1].replace(".txt", "")
+    ruta = "data/radicados/" + nombre + "_" + registro["id"].zfill(6) + ".txt"
+    archivo = open(ruta, "w", encoding="utf-8")
+    archivo.write(construir_radicado(registro))
+    archivo.close()
+    return ruta

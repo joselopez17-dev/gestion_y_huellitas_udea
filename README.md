@@ -8,7 +8,7 @@
 
 Proyecto integrador del curso Algoritmia y Programación, período 2026-2, desarrollado en Python para apoyar el registro, consulta y seguimiento de Peticiones, Quejas, Reclamos y Sugerencias (PQRS).
 
-> **Estado: versión integrada en `main`; actualización documental y corrección local en revisión.** En la copia de trabajo de Windows se ejecutaron correctamente 26 pruebas automatizadas (26/26). La integración continua registrada anteriormente en GitHub Actions aprobó 24 pruebas en Ubuntu y Windows con Python 3.12. La corrección reciente del estado inicial del comprobante y la actualización documental aún deben integrarse mediante revisión en un Pull Request.
+> **Estado: versión de trabajo en `main`.** El programa funciona desde consola. Las gráficas fueron retiradas para mantener el alcance en las funciones principales y las seis estadísticas exigidas. Se está simplificando y verificando el código para ajustarlo al nivel del curso.
 
 ## Equipo de trabajo
 
@@ -39,9 +39,9 @@ El programa utiliza cuatro archivos planos independientes, genera comprobantes T
 
 ### Pruebas automatizadas
 
-- **Copia de trabajo local (Windows):** 26/26 pruebas aprobadas en una versión anterior mediante `python -m unittest discover -s tests -v`. La suite debe repetirse después de retirar las gráficas y simplificar el menú.
+- **Copia de trabajo local (Windows):** 26/26 pruebas aprobadas en una versión anterior mediante `python -m unittest discover -s tests -v`. Este resultado no corresponde necesariamente al código actual.
 - **Integración continua histórica en GitHub Actions:** 24/24 pruebas aprobadas en Ubuntu y Windows, Python 3.12, sobre el commit `661178d0d8a7a0c1529ff4223c2328fe3838f621`.
-- La ejecución local de 26 pruebas corresponde a la versión de trabajo después de los últimos ajustes. No debe confundirse con el resultado histórico de CI, que todavía debe repetirse después de integrar los cambios.
+- Se retiró el archivo de pruebas de gráficas porque esa función ya no forma parte del programa. La suite restante debe ejecutarse para confirmar el estado actual; todavía no se declara aprobada.
 
 ### Pruebas manuales realizadas
 

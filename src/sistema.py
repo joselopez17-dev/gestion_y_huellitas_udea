@@ -104,7 +104,7 @@ def registrar_pqrs():
     datos["asunto_titulo"] = pedir_asunto()
     datos["descripcion_detallada"] = pedir_descripcion()
     datos["tipo_mascota"] = pedir_opcion("Tipo de mascota (Perro o Gato): ", TIPOS_MASCOTA)
-    datos["campus_relacionado"] = pedir_opcion("Campus (escriba el nombre completo): ", CAMPUS)
+    datos["campus_relacionado"] = pedir_opcion("Campus (puede escribir el nombre corto o completo): ", CAMPUS)
 
     identificador = guardar_pqrs(datos)
     registro = buscar_pqrs(datos["tipo_solicitud"], identificador)
@@ -174,6 +174,10 @@ def cambiar_estado():
     print("Estado actual:", registro["estado_peticion"])
     nuevo_estado = pedir_opcion("Nuevo estado (En proceso o Solucionada): ",
                                 ["En proceso", "Solucionada"])
+    if registro["estado_peticion"] == "Registrada" and nuevo_estado == "Solucionada":
+        print("Primero debe cambiar el estado a En proceso.")
+        return
+
     actualizado = actualizar_registro(tipo, identificador, nuevo_estado)
     if actualizado:
         print("Estado actualizado correctamente.")
@@ -184,7 +188,10 @@ def cambiar_estado():
 def mostrar_estadisticas():
     datos = calcular_estadisticas()
     print("\nESTADÍSTICAS")
-    print("Promedio de días de respuesta:", datos["promedio"])
+    if datos["promedio"] is None:
+        print("No hay PQRS solucionadas para calcular el promedio.")
+    else:
+        print("Promedio de días de respuesta:", datos["promedio"])
     print("\nCantidad por tipo:")
     for tipo in datos["tipos"]:
         print(tipo, ":", datos["tipos"][tipo])

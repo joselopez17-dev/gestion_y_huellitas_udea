@@ -3,6 +3,7 @@
 import os
 import tempfile
 import unittest
+from datetime import date
 from unittest.mock import patch
 
 from src.sistema import registrar_pqrs
@@ -16,7 +17,7 @@ class PruebaRegistro(unittest.TestCase):
         os.chdir(carpeta.name)
         entradas = [
             "Ana María Pérez", "CC", "1037654321", "Celular", "3001234567",
-            "ana@correo.com", "", "Petición", "2026-11-30", "Presencial",
+            "ana@correo.com", "", "Petición", date.today().isoformat(), "Presencial",
             "Consulta veterinaria",
             "Solicito información sobre la atención veterinaria de mi mascota.",
             "Perro", "Campus Medellín - Ciudad Universitaria"

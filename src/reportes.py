@@ -10,7 +10,7 @@ def calcular_estadisticas():
     cantidad_mascotas = {"Perro": 0, "Gato": 0}
     cantidad_estados = {"Registrada": 0, "En proceso": 0, "Solucionada": 0}
     dias_respuesta = []
-    mas_antigua = None
+    activas = []
     proximas = []
 
     for registro in registros:
@@ -31,12 +31,23 @@ def calcular_estadisticas():
             dias_respuesta.append((fecha2 - fecha1).days)
 
         if estado != "Solucionada":
-            if mas_antigua is None or registro["fecha_radicacion"] < mas_antigua["fecha_radicacion"]:
-                mas_antigua = registro
+            activas.append(registro)
             limite = date.fromisoformat(registro["fecha_maxima_respuesta"])
             restantes = (limite - date.today()).days
             if restantes <= 5:
                 proximas.append((registro, restantes))
+
+    # Busca la fecha más antigua entre las PQRS activas.
+    fecha_minima = ""
+    for registro in activas:
+        if fecha_minima == "" or registro["fecha_radicacion"] < fecha_minima:
+            fecha_minima = registro["fecha_radicacion"]
+
+    # Si varias PQRS comparten esa fecha, se guardan todas.
+    antiguas = []
+    for registro in activas:
+        if registro["fecha_radicacion"] == fecha_minima:
+            antiguas.append(registro)
 
     promedio = None
     if len(dias_respuesta) > 0:
@@ -47,6 +58,51 @@ def calcular_estadisticas():
         "tipos": cantidad_tipos,
         "mascotas": cantidad_mascotas,
         "estados": cantidad_estados,
-        "antigua": mas_antigua,
+        "antiguas": antiguas,
         "proximas": proximas
     }
+
+
+def texto_estadisticas(datos):
+    # Convierte las estadísticas en una lista de líneas para mostrar y exportar.
+    lineas = []
+    lineas.append("ESTADÍSTICAS DE PQRS - " + date.today().isoformat())
+    lineas.append("")
+    if datos["promedio"] is None:
+        lineas.append("Promedio de días de respuesta: Sin datos (no hay PQRS solucionadas)")
+    else:
+        lineas.append("Promedio de días de respuesta: " + str(datos["promedio"]))
+
+    lineas.append("")
+    lineas.append("Cantidad por tipo:")
+    for tipo in datos["tipos"]:
+        lineas.append("  " + tipo + ": " + str(datos["tipos"][tipo]))
+
+    lineas.append("")
+    lineas.append("Cantidad por mascota:")
+    for mascota in datos["mascotas"]:
+        lineas.append("  " + mascota + ": " + str(datos["mascotas"][mascota]))
+
+    lineas.append("")
+    lineas.append("Cantidad por estado:")
+    for estado in datos["estados"]:
+        lineas.append("  " + estado + ": " + str(datos["estados"][estado]))
+
+    lineas.append("")
+    lineas.append("PQRS activas más antiguas:")
+    if len(datos["antiguas"]) == 0:
+        lineas.append("  No hay PQRS activas.")
+    else:
+        for registro in datos["antiguas"]:
+            lineas.append("  " + registro["tipo_solicitud"] + " " + registro["id"]
+                          + " - radicada el " + registro["fecha_radicacion"])
+
+    lineas.append("")
+    lineas.append("PQRS vencidas o próximas a vencer (5 días o menos):")
+    if len(datos["proximas"]) == 0:
+        lineas.append("  No hay PQRS próximas a vencer.")
+    else:
+        for registro, dias in datos["proximas"]:
+            lineas.append("  " + registro["tipo_solicitud"] + " " + registro["id"]
+                          + " - días restantes: " + str(dias))
+    return lineas

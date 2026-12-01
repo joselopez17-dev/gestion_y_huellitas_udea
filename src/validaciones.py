@@ -78,6 +78,10 @@ class c_validaciones:
                 return False
         return True
 
+    @staticmethod
+    def validar_identificador(valor):
+        return valor.isdigit() and int(valor) > 0
+
     @classmethod
     def validar_tipo_documento(cls, tipo):
         return cls.obtener_opcion(str(tipo).upper(), cls.TIPOS_DOCUMENTO) is not None
@@ -144,7 +148,13 @@ class c_validaciones:
         if not isinstance(asunto, str):
             return False
         asunto = asunto.strip()
-        return 5 <= len(asunto) <= 150
+        if len(asunto) < 5 or len(asunto) > 150:
+            return False
+        permitidos = " .,;:!?¡¿()'\\"#/-"
+        for caracter in asunto:
+            if not (caracter.isalnum() or caracter in permitidos):
+                return False
+        return True
 
     @staticmethod
     def validar_descripcion(descripcion):
